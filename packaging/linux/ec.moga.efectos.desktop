@@ -1,13 +1,13 @@
 [Desktop Entry]
 Type=Application
-Name=EffectCraft
+Name=MOGA Efectos
 GenericName=Motion Graphics Editor
 Comment=Motion graphics and visual effects compositor
 Exec=effectcraft %F
 TryExec=effectcraft
-Icon=ai.storyteller.effectcraft
+Icon=ec.moga.efectos
 Terminal=false
 StartupNotify=true
-StartupWMClass=ai.storyteller.effectcraft
+StartupWMClass=ec.moga.efectos
 Categories=AudioVideo;Video;Graphics;2DGraphics;
 Keywords=motion;graphics;animation;compositor;effects;keyframe;vfx;

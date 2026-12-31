@@ -32,8 +32,8 @@ jobs:
     uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@main
     with:
       app-name: effectcraft
-      app-dir: EffectCraft
-      install-relative-path: Programs/ArtCraft/EffectCraft
+      app-dir: MOGA Efectos
+      install-relative-path: Programs/ArtCraft/MOGA Efectos
       install-scope: perUser
 
   # The package job saves its dependency cache on main (2.4 GB) and the shared workflow has no input

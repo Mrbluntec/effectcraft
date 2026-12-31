@@ -86,9 +86,9 @@ fn brand_and_home(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter
     let brand = Rect::from_min_size(pos2(x, cy - 12.0), vec2(24.0, 24.0));
     paint_logo(p, brand);
     let bresp = ui.interact(brand, egui::Id::unique("brand"), Sense::click());
-    app.auto.add_response("header.about", &bresp, "About EffectCraft");
+    app.auto.add_response("header.about", &bresp, "About MOGA Efectos");
     widgets::focus_outline(ui, &bresp, &t);
-    if bresp.on_hover_text(tr("About EffectCraft")).clicked() {
+    if bresp.on_hover_text(tr("About MOGA Efectos")).clicked() {
         app.dialog = Some(Dialog::About);
     }
     x += 32.0;
@@ -367,7 +367,7 @@ fn discord_button(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter
 fn community_links(app: &mut EffectcraftApp, ui: &mut egui::Ui, mut rx: f32, cy: f32) -> f32 {
     let t = app.tokens;
     for (id, icon, tip, cmd) in
-        [("hdr-github", Icon::Code, "EffectCraft on GitHub", "help.github"), ("hdr-web", Icon::Globe, "EffectCraft on getartcraft.com", "help.appPage")]
+        [("hdr-github", Icon::Code, "MOGA Efectos on GitHub", "help.github"), ("hdr-web", Icon::Globe, "MOGA Efectos on getartcraft.com", "help.appPage")]
     {
         let r = Rect::from_min_max(pos2(rx - 26.0, cy - 13.0), pos2(rx, cy + 13.0));
         if widgets::icon_button(ui, r, icon, false, &t, egui::Id::unique(id)).on_hover_text(tip).clicked() {

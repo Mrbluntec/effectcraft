@@ -54,7 +54,7 @@ jobs:
       # Build and sign the Flatpak OCI layout, but push it only from the flatpak-oci job below.
       stage-flatpak-oci: true
       app-name: effectcraft
-      app-title: EffectCraft
+      app-title: MOGA Efectos
       macos-runner: macos-15
       # Compile each target in parallel; package and sign the resulting universal app once.
       macos-split-build: true

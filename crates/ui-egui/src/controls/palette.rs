@@ -59,7 +59,7 @@ pub(crate) fn environment(ctx: &egui::Context, t: Tokens) -> RootEnv {
             .get_or_insert_default()
             .button = Some(t.radius_sm);
         theme.id = id;
-        theme.name = "EffectCraft".into();
+        theme.name = "MOGA Efectos".into();
         let mode = if t.kind.is_light() { &mut theme.pins.light } else { &mut theme.pins.dark };
         for (key, color) in pins.colors {
             mode.refs.remove(&key);

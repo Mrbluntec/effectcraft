@@ -1,4 +1,4 @@
-//! The launch channel: stable EffectCraft, or the isolated Nightly flavor the ArtCraft Launcher
+//! The launch channel: stable MOGA Efectos, or the isolated Nightly flavor the ArtCraft Launcher
 //! starts from its own profile. Selected once at startup, before any window or saved state.
 
 use std::path::{Path, PathBuf};
@@ -6,12 +6,12 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU8, Ordering};
 
 /// Matches the `.desktop` file and hicolor icon name, so Wayland docks pick up the icon.
-pub const APP_ID: &str = "ai.storyteller.effectcraft";
+pub const APP_ID: &str = "ec.moga.efectos";
 
 /// The Nightly window's own app id: a separate taskbar entry and Wayland class from stable. It is
-/// not the package/bundle identifier (`ai.storyteller.effectcraft.nightly`), which names the
+/// not the package/bundle identifier (`ec.moga.efectos.nightly`), which names the
 /// archive and the macOS bundle.
-pub const NIGHTLY_APP_ID: &str = "ai.storyteller.effectcraft.nightly-v1";
+pub const NIGHTLY_APP_ID: &str = "ec.moga.efectos.nightly-v1";
 
 /// Immutable startup identity. The desktop host selects it before any UI or service is created.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -48,8 +48,8 @@ pub fn app_id() -> &'static str {
 /// The product name this launch shows: the window title, About and the version line.
 pub const fn name_for(identity: LaunchIdentity) -> &'static str {
     match identity {
-        LaunchIdentity::Stable => "EffectCraft",
-        LaunchIdentity::NightlyV1 => "EffectCraft Nightly",
+        LaunchIdentity::Stable => "MOGA Efectos",
+        LaunchIdentity::NightlyV1 => "MOGA Efectos Nightly",
     }
 }
 

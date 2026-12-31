@@ -1,6 +1,6 @@
 # Footage: importing files and image sequences
 
-How to bring footage into a project and tell EffectCraft how to read it. Everything here works
+How to bring footage into a project and tell MOGA Efectos how to read it. Everything here works
 the way it does in After Effects, and every step is a command an agent can run too (shown in
 `code`).
 
@@ -18,10 +18,10 @@ Agents: `file.import {"paths": ["/shots/plate.mov", "/shots/logo.psd"]}`. `media
 
 ## MPEG-2 timing in older projects
 
-On import, EffectCraft checks for a single progressive MPEG-2 video track with regular
+On import, MOGA Efectos checks for a single progressive MPEG-2 video track with regular
 picture timing. The file can also have one playable audio track. The interval between
 pictures must be a whole number of ticks on the 90 kHz clock, so 23.976 and 59.94 fps
-keep their indexed timestamps. For eligible files, EffectCraft
+keep their indexed timestamps. For eligible files, MOGA Efectos
 can reconstruct missing timestamps in program streams and start transport streams at the
 first picture. If a later sequence changes rate or cannot confirm the same progressive
 rate, a new import keeps the indexed timestamps. Transport streams with two playable
@@ -35,7 +35,7 @@ timing returns. To accept a permanent change, choose **File ▸ Reload Footage**
 to the available timestamps and clears analyses based on the old pictures. You can undo
 that change. Check your cuts and run any needed analysis again.
 
-**Keep a copy before saving in an older version of EffectCraft.** Versions that predate this
+**Keep a copy before saving in an older version of MOGA Efectos.** Versions that predate this
 timing setting discard it when they save. If timestamps are missing or audio starts before
 the first picture, your cuts can then land on different pictures and audio samples even when
 the duration looks the same. To recover the original edit, reopen the untouched copy in the version that imported it.
@@ -43,7 +43,7 @@ the duration looks the same. To recover the original edit, reopen the untouched 
 ## Image sequences
 
 VFX plates, 3D renders and hand-drawn animation usually come as numbered stills:
-`shot_0001.png`, `shot_0002.png`, … EffectCraft imports such a run as **one footage item** that
+`shot_0001.png`, `shot_0002.png`, … MOGA Efectos imports such a run as **one footage item** that
 plays like a movie. Its name shows the range, for example `shot_[0001-0250].png`, and its type in
 the Project panel is *Image Sequence*.
 
@@ -77,7 +77,7 @@ Other ways in:
 - **In the browser** (the web app) there are no folders to look in, so pick all the frames of
   the sequence at once with the Sequence option on.
 
-Stills of any format EffectCraft reads can form a sequence: PNG, JPEG, TIFF, OpenEXR, BMP and
+Stills of any format MOGA Efectos reads can form a sequence: PNG, JPEG, TIFF, OpenEXR, BMP and
 WebP. Layered and vector documents (PSD, SVG, PDF) import one by one.
 
 **Missing frames.** Where the numbering skips a number (`shot_0003.png` is missing between
@@ -94,7 +94,7 @@ Order.
 
 ## Importing another project
 
-File ▸ Import ▸ EffectCraft Project… (or an `.ecproj` / `.ecprojx` file given to File ▸ Import)
+File ▸ Import ▸ MOGA Efectos Project… (or an `.ecproj` / `.ecprojx` file given to File ▸ Import)
 merges that project into the open one, inside a folder named after the file, as After Effects
 imports an `.aep`. Every item, layer and property id moves past the open project's, so precomps,
 parents, track mattes, Layer Control values, Essential Graphics and tracker targets keep pointing
@@ -126,12 +126,12 @@ used, and layers that ran to the end of the footage keep doing so.
 
 | Setting | What it does |
 |---|---|
-| **Alpha** | *Straight - Unmatted*, *Premultiplied - Matted With Color* (with the matte colour), *Ignore* (opaque), or *Guess* (EffectCraft looks at the first frame). *Invert Alpha* flips it. |
+| **Alpha** | *Straight - Unmatted*, *Premultiplied - Matted With Color* (with the matte colour), *Ignore* (opaque), or *Guess* (MOGA Efectos looks at the first frame). *Invert Alpha* flips it. |
 | **Assume this frame rate** | The rate the frames play at. A 250-frame sequence at 25 fps lasts 10 seconds; at 24 fps, 10.4 seconds. |
 | **Start Timecode** | *Use Source File Timecode* (0:00:00:00), or *Override Start*: the timecode the footage's first frame shows in the Footage panel. It relabels source time only; the frames stay the same. For a 1001–1250 render at 24 fps, Override Start 0:00:41:17 (frame 1001) makes source time count from the render's own frame numbers. |
 | Fields, pixel aspect, loop | As in After Effects. |
 | **Assign Profile**, **Interpret As Linear Light** | The colour profile the file's values are in (the working space converts from it), and whether they are linear light. |
-| **Tone Map HDR to SDR** (Rec. 2100 HLG footage) | HLG video, as phones record HDR, is shown as an SDR display shows it: the BT.2100 OOTF for a 100 cd/m² display, with HLG 100% at SDR white and BT.2020 converted to the project's primaries, which is the SDR display rendering BT.2100 defines for HLG video. With Preserve RGB also on it doesn't apply: the file's values enter unconverted. Otherwise, without a working space it always applies, into the Working Gamma's encoding: nothing converts to the output space then, so the output space has no effect. With a working space it applies while the working and output spaces are SDR; a Rec. 2100 PQ or HLG working or output space keeps HLG as scene light. Importing HLG footage turns it on, and so does assigning Rec. 2100 HLG to footage with another profile, in the dialog or with `file.interpretFootage` unless the call gives `toneMapHdr`. Off, HLG footage reads as before: its values as they are without a working space, and with one the BT.2408 reference white (75% HLG) at working-space white, which suits broadcast HLG and EffectCraft's own HLG renders. Footage saved before this setting existed reads with it off and keeps its look, with one exception: 9- to 16-bit RGB footage tagged HLG or PQ (DNxHR 444 RGB, for example) in a project with a working space. That footage used to be decoded twice, once to light when it was read and again by its colour profile, so HLG looked too dark and PQ clipped to white above the middle of its range. It is now decoded once, by its profile, so it looks different from before, with the setting on or off and with an SDR or HDR output. Warp Stabilizer, 3D Camera Tracker and Roto Brush analyses of the footage are cleared when the conversion changes, also when, with a working space, only the output space changes between SDR and HDR. |
+| **Tone Map HDR to SDR** (Rec. 2100 HLG footage) | HLG video, as phones record HDR, is shown as an SDR display shows it: the BT.2100 OOTF for a 100 cd/m² display, with HLG 100% at SDR white and BT.2020 converted to the project's primaries, which is the SDR display rendering BT.2100 defines for HLG video. With Preserve RGB also on it doesn't apply: the file's values enter unconverted. Otherwise, without a working space it always applies, into the Working Gamma's encoding: nothing converts to the output space then, so the output space has no effect. With a working space it applies while the working and output spaces are SDR; a Rec. 2100 PQ or HLG working or output space keeps HLG as scene light. Importing HLG footage turns it on, and so does assigning Rec. 2100 HLG to footage with another profile, in the dialog or with `file.interpretFootage` unless the call gives `toneMapHdr`. Off, HLG footage reads as before: its values as they are without a working space, and with one the BT.2408 reference white (75% HLG) at working-space white, which suits broadcast HLG and MOGA Efectos's own HLG renders. Footage saved before this setting existed reads with it off and keeps its look, with one exception: 9- to 16-bit RGB footage tagged HLG or PQ (DNxHR 444 RGB, for example) in a project with a working space. That footage used to be decoded twice, once to light when it was read and again by its colour profile, so HLG looked too dark and PQ clipped to white above the middle of its range. It is now decoded once, by its profile, so it looks different from before, with the setting on or off and with an SDR or HDR output. Warp Stabilizer, 3D Camera Tracker and Roto Brush analyses of the footage are cleared when the conversion changes, also when, with a working space, only the output space changes between SDR and HDR. |
 | **Preserve RGB** | The file's values enter the composition unconverted: no colour profile, linear light, HDR tone mapping or working-space conversion, and float files (OpenEXR, float TIFF) keep their linear values instead of being sRGB-encoded. Use it to convert chosen layers yourself with an OCIO effect, or to read data passes (depth, mist, normals) as numbers. |
 | **Cineon Settings** (DPX and Cineon files) | With *Logarithmic Conversion* on, the file's log code values are converted to the *Current Gamma* (1.7 by default; 1 gives linear light): the *10 Bit Black Point* (95) becomes the *Converted Black Point* (0), and with *Highlight Rolloff* at 0 the *10 Bit White Point* (685) becomes the *Converted White Point* (1023). *Highlight Rolloff* (20) bends the top 20% of the converted range into a curve, as the Cineon Converter effect does: the white point then converts to a level below the Converted White Point, and brighter code values stay below it. At 0, a 32 bpc project keeps over-range values. *Units* shows the converted points as 10-bit, 8-bit or float values. With Logarithmic Conversion off (the default), the code values are shown as stored. |
 
@@ -151,7 +151,7 @@ off). Cineon Settings: `{"logConversion": true, "tenBitBlack": 95, "tenBitWhite"
 
 ## Multi-layer OpenEXR
 
-Float OpenEXR renders hold linear light; EffectCraft sRGB-encodes them as they are read, like
+Float OpenEXR renders hold linear light; MOGA Efectos sRGB-encodes them as they are read, like
 After Effects with Interpret As Linear Light for 32 bpc, unless the item preserves RGB (above).
 
 **ACES files.** A single-part file whose `chromaticities` attribute names the ACES primaries
@@ -208,7 +208,7 @@ another file). The popup lists them in Effect Controls and the timeline; scripts
 ## Dolby Vision movies
 
 Phones record HDR video as a Dolby Vision layer over an HEVC stream an ordinary player can show
-(on an iPhone, an HLG one). EffectCraft shows that base layer, in `hvc1`, `dvh1` and `dvhe`
+(on an iPhone, an HLG one). MOGA Efectos shows that base layer, in `hvc1`, `dvh1` and `dvhe`
 tracks alike and in Matroska files, which keep the configuration in the video track's block
 addition mapping, and leaves the Dolby Vision metadata out. The Project panel's details, Interpret
 Footage and the Metadata panel name the configuration a movie carries, for example
@@ -217,7 +217,7 @@ number: 1 HDR10, 2 SDR, 4 HLG, 6 Ultra HD Blu-ray). An HLG base layer imports as
 does, with Tone Map HDR to SDR on.
 
 A Dolby Vision stream without such a base layer (profile 5), or with one whose compatibility ID
-Dolby hasn't published (the reserved 3, 5, 7 and 15, and 8 to 14), has no picture EffectCraft can
+Dolby hasn't published (the reserved 3, 5, 7 and 15, and 8 to 14), has no picture MOGA Efectos can
 show without the metadata, and File ▸ Import refuses it with a message naming the configuration. What is
 read is the video track that plays: a track a fragmented movie declares but never fills is
 passed over.
@@ -232,7 +232,7 @@ Footage can also come to name such a movie without File ▸ Import reading it: R
 read, and a file can be written over after its import. A movie import would refuse is refused
 again when it is opened to be read, with the same message: nothing of it shows or plays, and the
 Project panel, the viewer and `project.summary` (the item's `problem`) say why. A project saved
-before EffectCraft refused these movies shows that reason in place of the movie in wrong colours.
+before MOGA Efectos refused these movies shows that reason in place of the movie in wrong colours.
 
 Agents: `item.metadata` and `mediaBrowser.fileInfo` report it as `dolbyVision`, and the saved
 footage keeps `dolby_vision` (left out when a movie has none, so older projects open and save
@@ -268,13 +268,13 @@ including files overwritten at the same path and byte size.
 - **Relinking moved files.** `footage.relink {"item": id, "path": …}` points a missing item at
   its file's new location and keeps its interpretation. It also looks for other missing items
   in the same relative locations. If a file is absent or cannot use the saved MPEG-2 picture
-  timing, EffectCraft tries a file with the same name beside the one you located. File ▸ Replace
+  timing, MOGA Efectos tries a file with the same name beside the one you located. File ▸ Replace
   Footage also searches for companions when you locate a missing item. Both operations take
   one undo step. Use `footage.missing` to see what is still missing.
 - **A project moved with its footage** finds it again on open: the footage check that runs after
   File ▸ Open tries each missing file at the same place under the project's new folder (for a
   symbolic link, the folder of the file it points to), without marking the project modified.
-  When locating moved files, EffectCraft leaves an MPEG-2 item missing if the candidate cannot
+  When locating moved files, MOGA Efectos leaves an MPEG-2 item missing if the candidate cannot
   use its saved picture timing. Use File ▸ Replace Footage on that item to accept different
   timing.
 - **File ▸ Reload Footage** (Ctrl+Alt+L) reads the files again. A sequence picks up frames

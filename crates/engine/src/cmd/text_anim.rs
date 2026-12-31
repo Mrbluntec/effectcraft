@@ -1,5 +1,5 @@
 //! Text animation: Animation ▸ Animate Text / Add Text Selector, the Timeline's "Animate:" and
-//! "Add:" pop-ups, Enable Per-character 3D, and EffectCraft's own text animator presets.
+//! "Add:" pop-ups, Enable Per-character 3D, and MOGA Efectos's own text animator presets.
 
 use effectcraft_keyframe::{Keyframe, Value as KV};
 use effectcraft_project::build::{self, Ids};
@@ -325,7 +325,7 @@ fn set_path(g: &mut PropGroup, path: &str, v: &Value, keys: Option<&Value>, at: 
     }
 }
 
-const COMPOSED_CURSOR_PREFIX: &str = "/* EffectCraft typewriter cursor animators=";
+const COMPOSED_CURSOR_PREFIX: &str = "/* MOGA Efectos typewriter cursor animators=";
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 struct CursorProgressBinding {

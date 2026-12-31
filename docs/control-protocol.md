@@ -44,8 +44,8 @@ WSL sharing its network, and sandboxed apps can all reach `127.0.0.1`. The chann
 so every connection must prove it holds the launch's token before anything it sends runs.
 
 - **The token.** Each launch with a control port makes a random 256-bit token (64 hexadecimal
-  characters) and keeps it in `control/<port>.token` in the settings folder: `%APPDATA%\EffectCraft`
-  on Windows, `~/Library/Application Support/EffectCraft` on macOS and `~/.config/effectcraft` on
+  characters) and keeps it in `control/<port>.token` in the settings folder: `%APPDATA%\MOGA Efectos`
+  on Windows, `~/Library/Application Support/MOGA Efectos` on macOS and `~/.config/effectcraft` on
   Linux. `EFFECTCRAFT_CONFIG_DIR` or portable mode moves the settings folder, and
   `EFFECTCRAFT_CONTROL_DIR` moves just the `control` folder.
   - The file is readable only by you. On macOS and Linux the folder is `0700` and the file `0600`.
@@ -87,13 +87,13 @@ an old token, it names the file and whether the app that wrote it has exited.
 Quick test (macOS / Linux, default settings folder):
 
 ```sh
-TOKEN=$(cat ~/.config/effectcraft/control/9877.token)   # macOS: ~/Library/Application\ Support/EffectCraft/control/
+TOKEN=$(cat ~/.config/effectcraft/control/9877.token)   # macOS: ~/Library/Application\ Support/MOGA Efectos/control/
 printf '{"id":"a","method":"auth","params":{"token":"%s"}}\n{"id":1,"method":"engine.execute","params":{"command":"comp.new","params":{"name":"A"}}}\n' "$TOKEN" | nc 127.0.0.1 9877
 ```
 
 ## Agents channel
 
-While the ArtCraft Launcher's switch names EffectCraft, the window serves a second channel for
+While the ArtCraft Launcher's switch names MOGA Efectos, the window serves a second channel for
 agents ([agents.md](agents.md#agents-in-the-open-window)), on a port of its own or the Control Port
 of Settings › AI Agents. It speaks the same methods with these differences:
 
@@ -117,7 +117,7 @@ of Settings › AI Agents. It speaks the same methods with these differences:
 |---|---|---|
 | `engine.execute` | `{command, params?}` | The command's result. Every engine command (`effectcraft-cli commands`) runs exactly as it does headless, so it never opens a dialog: `comp.new {}` creates a default comp. UI-only ids (`tool.*`, `view.*`, `window.*`, `playback.*`, `timeline.*`, `app.*`) fall through to the menu dispatcher. Unknown top-level params are rejected, and the error lists the accepted keys. |
 | `ui.menu.invoke` | `{id, params?}` | Like a menu click: commands with empty params may open their dialog (New Composition, Solid Settings, file pickers). |
-| Paste artwork from SVG markup | `engine.execute {command: "edit.pasteSvg", params: {svg}}` | Inserts SVG artwork as a shape layer. A control request to `edit.paste` uses EffectCraft's internal clipboard. |
+| Paste artwork from SVG markup | `engine.execute {command: "edit.pasteSvg", params: {svg}}` | Inserts SVG artwork as a shape layer. A control request to `edit.paste` uses MOGA Efectos's internal clipboard. |
 | Copy a Media Browser source path | `ui.menu.invoke {id: "mediaBrowser.copySourcePath", params: {path}}` | Copies the exact non-empty path string to the clipboard and returns `{path}`. Supports file/folder paths and virtual source identifiers. Missing, empty or non-string paths return an error. |
 | UI commands (via either) | | `timeline.column {column, visible?}` (av, keys, label, num, comment, switches, modes, parent, in, out, duration, stretch), `timeline.columnWidth {column, width?}` (name, comment, in, out, duration, stretch; no width: the default) → `{column, width}`, `timeline.moveColumn {column, before?}` (no before: to the end) → `{order}`, `project.columnWidth {column, width?}` (the Project panel's type, size, duration, fps, path, comment; no width: the default) → `{column, width}`, `project.moveColumn {column, before?}` (shown columns; no before: to the end) → `{order}`, `timeline.sourceName {value?}`, `timeline.search {query}`, `timeline.reveal.<kind>` / `timeline.revealAdd.<kind>` (the property shortcuts and Shift+shortcut: position, scale, rotation, opacity, anchor, effects, masks, feather, levels, animated, and the double-press sets maskPath, maskOpacity, timeRemap, expressions, material, paint, selected, missingEffects, waveform), `timeline.keyAt.<anchor\|position\|scale\|rotation\|opacity>` (Alt+Shift+A/P/S/R/T), `timeline.twirlSelected` ``(Ctrl/Cmd+`)``, `timeline.collapseAll`, `flowchart.options {layers?, effects?, solids?, direction?: lr\|tb, comp?}`, `flowchart.graph {comp?}` → `{nodes, edges}`, `window.workspace {name}` (all After Effects workspaces). |
 | `engine.commands` | `{filter?, enabledOnly?}` | `[{id, label, menu, shortcut, params, enabled, why}]` |
@@ -375,7 +375,7 @@ overflow button, "More tabs") are found by their accessible names.
 
 Saved workspaces (`workspaces.json`, version 2) hold craft-ui `Workspace`s: the layout, the
 closed panels with where each goes back, the lock, and each floating window's desktop place. A
-version 1 file (EffectCraft 0.10 and earlier) and the older unversioned record of
+version 1 file (MOGA Efectos 0.10 and earlier) and the older unversioned record of
 named workspaces load with every panel in place: the current layout, the named workspaces,
 floating windows and their native window places. A column of stacked frames becomes tab groups
 split top to bottom: each open frame keeps all its tabs and its height (as a fixed size), and a

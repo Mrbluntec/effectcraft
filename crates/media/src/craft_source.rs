@@ -1068,7 +1068,7 @@ fn open_isobmff(name: &str, source: SharedBytes) -> Option<Result<SharedSource>>
 /// Whether `track`'s frames use more than one sample description and those they name don't all
 /// state the same Dolby Vision configuration. FilmCraft's reader says whether that changes how the
 /// frames show (`VideoStreamInfo::dolby_vision_switches`, which the shared stream information
-/// lacks), so it gets such a movie: the question has one answer, for EffectCraft and FilmCraft
+/// lacks), so it gets such a movie: the question has one answer, for MOGA Efectos and FilmCraft
 /// alike. A description no frame names says nothing of how they show, so it sends no movie away
 /// from the reader that decodes it.
 fn mixes_dolby_vision(track: &isobmff::Track) -> bool {

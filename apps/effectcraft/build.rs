@@ -67,9 +67,9 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "EffectCraft Nightly" } else { "EffectCraft" })
-        .set("FileDescription", if nightly { "EffectCraft Nightly motion graphics" } else { "EffectCraft motion graphics and visual effects" })
-        .set("LegalCopyright", "Copyright (c) 2026 The EffectCraft contributors. MIT OR Apache-2.0.")
+        .set("ProductName", if nightly { "MOGA Efectos Nightly" } else { "MOGA Efectos" })
+        .set("FileDescription", if nightly { "MOGA Efectos Nightly motion graphics" } else { "MOGA Efectos motion graphics and visual effects" })
+        .set("LegalCopyright", "Copyright (c) 2026 The MOGA Efectos contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "effectcraft.exe")
         .set("InternalName", "effectcraft");
     if nightly {

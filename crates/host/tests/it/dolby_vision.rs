@@ -119,8 +119,8 @@ fn movie(format: &[u8; 4], dv: Option<DolbyVisionConfig>, fragmented: bool) -> V
     movie_of(vec![track(entry(format, Some(HLG), dv), true)], fragmented)
 }
 
-/// A sound track in a codec EffectCraft doesn't decode, as the spatial audio a phone records. It
-/// sends the whole movie, its picture too, to FilmCraft's reader: EffectCraft's own declines it.
+/// A sound track in a codec MOGA Efectos doesn't decode, as the spatial audio a phone records. It
+/// sends the whole movie, its picture too, to FilmCraft's reader: MOGA Efectos's own declines it.
 fn undecoded_sound() -> (TrackConfig, Vec<WriteSample<'static>>) {
     let codec = FourCc(*b"apac");
     // An audio sample entry: data reference 1, 2 channels, 16 bits, 48 kHz.
@@ -170,7 +170,7 @@ fn matroska(dv: Option<DolbyVisionConfig>, undecoded_sound: bool, color: Option<
 }
 
 /// The stream with configuration `dv` in every container, entry type and layout, each once as
-/// EffectCraft's own reader opens it and once as FilmCraft's does: file names and movies.
+/// MOGA Efectos's own reader opens it and once as FilmCraft's does: file names and movies.
 fn movies(dv: fn() -> Option<DolbyVisionConfig>) -> Vec<(String, Vec<u8>)> {
     movies_tagged(dv, Some(HLG), &stream().hvcc)
 }

@@ -1163,7 +1163,7 @@ fn a_project_save_follows_a_chain_of_forty_symlinks_and_not_forty_one() {
     let _ = std::fs::remove_dir_all(d);
 }
 
-/// Files EffectCraft keeps for itself don't follow links: a link at a settings file is replaced,
+/// Files MOGA Efectos keeps for itself don't follow links: a link at a settings file is replaced,
 /// and whatever it pointed to is left alone.
 #[cfg(unix)]
 #[test]

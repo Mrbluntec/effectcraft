@@ -1,4 +1,4 @@
-//! EffectCraft's side of hardware video helpers (`docs/video-helper-protocol.md`, RFC-0031): the
+//! MOGA Efectos's side of hardware video helpers (`docs/video-helper-protocol.md`, RFC-0031): the
 //! messages ([`wire`]), the rules for each reply ([`jobs`]), the running helper and its encode
 //! jobs ([`client`]), and here, finding the program and checking its `hello`.
 
@@ -59,7 +59,7 @@ pub fn check_hello(reply: VideoReply, app_version: &str) -> Result<VideoHello, S
     let who = format!("{name} {helper_version}");
     if version != PROTOCOL_VERSION {
         return Err(format!(
-            "the video helper {who} speaks helper protocol {version}, this EffectCraft {app_version} speaks {PROTOCOL_VERSION}: install the video helper built for EffectCraft {app_version}"
+            "the video helper {who} speaks helper protocol {version}, this MOGA Efectos {app_version} speaks {PROTOCOL_VERSION}: install the video helper built for MOGA Efectos {app_version}"
         ));
     }
     let Some(video) = video else {
@@ -67,7 +67,7 @@ pub fn check_hello(reply: VideoReply, app_version: &str) -> Result<VideoHello, S
     };
     if video.version != VIDEO_VERSION {
         return Err(format!(
-            "the video helper {who} speaks video protocol {}, this EffectCraft {app_version} speaks {VIDEO_VERSION}: install the video helper built for EffectCraft {app_version}",
+            "the video helper {who} speaks video protocol {}, this MOGA Efectos {app_version} speaks {VIDEO_VERSION}: install the video helper built for MOGA Efectos {app_version}",
             video.version
         ));
     }
@@ -76,7 +76,7 @@ pub fn check_hello(reply: VideoReply, app_version: &str) -> Result<VideoHello, S
     };
     if app < min {
         return Err(format!(
-            "the video helper {who} needs EffectCraft {} or newer, this is {app_version}: update EffectCraft or install an older video helper",
+            "the video helper {who} needs MOGA Efectos {} or newer, this is {app_version}: update MOGA Efectos or install an older video helper",
             video.app_min
         ));
     }
@@ -155,7 +155,7 @@ mod tests {
 
     #[test]
     fn only_an_app_bundle_has_a_helpers_folder_beside_its_executable_folder() {
-        assert_eq!(bundle_helpers(Path::new("/Apps/EffectCraft.app/Contents/MacOS")), Some(PathBuf::from("/Apps/EffectCraft.app/Contents/Helpers")));
+        assert_eq!(bundle_helpers(Path::new("/Apps/MOGA Efectos.app/Contents/MacOS")), Some(PathBuf::from("/Apps/MOGA Efectos.app/Contents/Helpers")));
         assert_eq!(bundle_helpers(Path::new("/opt/effectcraft/bin")), None);
         assert_eq!(bundle_helpers(Path::new("/opt/MacOS")), None);
     }

@@ -1,5 +1,5 @@
 //! Layer styles: fixture -> import -> export -> import keeps every style value, the written
-//! `ADBE Layer Styles` group is After Effects' own (951-979), and styles made in EffectCraft are
+//! `ADBE Layer Styles` group is After Effects' own (951-979), and styles made in MOGA Efectos are
 //! written with After Effects' defaults in mind.
 
 use crate::export::helpers::{add_comp, add_layer, add_solid, export_all, key, with_comp, with_layer};

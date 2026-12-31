@@ -1,4 +1,4 @@
-//! The EffectCraft egui frontend (swappable): docking panels, the Composition viewer, the
+//! The MOGA Efectos egui frontend (swappable): docking panels, the Composition viewer, the
 //! Timeline with property twirl-downs and keyframes, Effect Controls, Effects & Presets, Preview,
 //! Info, Character/Paragraph/Align, menus, dialogs and the control channel.
 //!
@@ -9,11 +9,11 @@
 
 pub(crate) mod a11y;
 
-/// EffectCraft as craft-update knows it, with its 128 px icon and accent colour: the update
+/// MOGA Efectos as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png")),
+    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ec.moga.efectos.png")),
     accent: Some([0xe0, 0x36, 0x8f]),
     ..craft_update::suite::EFFECTCRAFT
 };
@@ -549,9 +549,9 @@ pub struct EffectcraftApp {
     /// Audio scrubbing's open output (Ctrl/Cmd-drag the current time, `playback.scrubAudio`).
     pub scrub: Option<audio::AudioScrub>,
     pub(crate) updates_rt: updates_ui::Runtime,
-    /// The framework dialogs (the update dialogs), run once per pass after EffectCraft's own UI.
+    /// The framework dialogs (the update dialogs), run once per pass after MOGA Efectos's own UI.
     pub framework_dialogs: craft_ui::dialog::DialogHost,
-    /// Who EffectCraft is to the framework's dialogs.
+    /// Who MOGA Efectos is to the framework's dialogs.
     pub(crate) framework_host: std::sync::Arc<craft_host::Host>,
     /// Audio panel VU meters.
     pub meter: audio::Meter,

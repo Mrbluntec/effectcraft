@@ -9,10 +9,10 @@
 
 
 <p align="center">
-  <img src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.effectcraft.png" width="128" height="128" alt="EffectCraft のアイコン: ピンクのタイルに刻まれたユニコーン">
+  <img src="assets/app-icon/hicolor/256x256/apps/ec.moga.efectos.png" width="128" height="128" alt="MOGA Efectos のアイコン: ピンクのタイルに刻まれたユニコーン">
 </p>
 
-<h1 align="center">EffectCraft</h1>
+<h1 align="center">MOGA Efectos</h1>
 
 <p align="center">
   <a href="README.md">English</a> · 日本語
@@ -42,7 +42,7 @@
 </p>
 
 <p align="center">
-  <a href="https://getartcraft.com/apps/effectcraft"><b>getartcraft.com の EffectCraft</b></a> ·
+  <a href="https://getartcraft.com/apps/effectcraft"><b>getartcraft.com の MOGA Efectos</b></a> ·
   <a href="https://getartcraft.com/">ArtCraft</a> ·
   <a href="https://getartcraft.com/apps">すべての Crafting Apps</a>
 </p>
@@ -50,7 +50,7 @@
 <br>
 
 <p align="center">
-  <img src="docs/images/effectcraft-hero.png" alt="EffectCraft のメインウィンドウ: コンポジションパネルのアニメーションデモ、プロジェクトパネル、テキスト・シェイプ・平面レイヤーのあるタイムライン、選択中のテキストレイヤーのトランスフォーム・フォント・段落設定を示すプロパティパネル" width="100%">
+  <img src="docs/images/effectcraft-hero.png" alt="MOGA Efectos のメインウィンドウ: コンポジションパネルのアニメーションデモ、プロジェクトパネル、テキスト・シェイプ・平面レイヤーのあるタイムライン、選択中のテキストレイヤーのトランスフォーム・フォント・段落設定を示すプロパティパネル" width="100%">
 </p>
 
 > [!NOTE]
@@ -58,7 +58,7 @@
 > ゲーム &mdash; 何かを作っているなら、あなたも仲間です。**[Discord で気軽に話しかけてください](https://discord.gg/artcraft)。**
 
 <p align="center">
-  <a href="#effectcraft-とは">EffectCraft とは</a> ·
+  <a href="#effectcraft-とは">MOGA Efectos とは</a> ·
   <a href="#アニメーション">アニメーション</a> ·
   <a href="#エフェクト">エフェクト</a> ·
   <a href="#3d">3D</a> ·
@@ -72,9 +72,9 @@
   <a href="#ライセンスとクレジット">ライセンス</a>
 </p>
 
-## EffectCraft とは
+## MOGA Efectos とは
 
-EffectCraft は、アニメーションタイトル、モーショングラフィックス、コンポジット作業のためのものです。
+MOGA Efectos は、アニメーションタイトル、モーショングラフィックス、コンポジット作業のためのものです。
 モーションデザイナーや VFX アーティストが必要とするような作業です。レイヤー（平面、シェイプ、
 テキスト、フッテージ、ほかのコンポジション）からコンポジションを組み、キーフレームでプロパティを
 アニメーションさせ、エフェクトを重ね、結果をレンダリングします。
@@ -93,7 +93,7 @@ EffectCraft は、アニメーションタイトル、モーショングラフ�
   コマンドはフロントエンドのディスパッチャを使い、制御チャンネルか接続した MCP ブリッジ経由で
   呼び出せます。
 - **FFmpeg を使っていません。** 映像と音声のデコード・エンコードはすべて純Rust: FilmCraft のコーデックと、
-  EffectCraft 自身の VP9・AV1・HEVC・Opus エンコーダです。
+  MOGA Efectos 自身の VP9・AV1・HEVC・Opus エンコーダです。
 
 ## アニメーション
 
@@ -165,7 +165,7 @@ EffectCraft は、アニメーションタイトル、モーショングラフ�
 エフェクト／ソロ／ガイド／深度の上書き、クロップ、関心領域とリサイズ、初期値付きのレンダリング設定と
 出力モジュールのテンプレート、レンダリング後の処理、ストレージのオーバーフロー、レンダリングログ。
 同じキューはコマンドラインからも動きます。エンコーダーはすべて純Rust（FilmCraft の H.264、ProRes、
-AAC と、EffectCraft 自身の VP9、AV1、HEVC、Opus）で、内部に FFmpeg は含まれておらず、依存してもいません。
+AAC と、MOGA Efectos 自身の VP9、AV1、HEVC、Opus）で、内部に FFmpeg は含まれておらず、依存してもいません。
 
 **Lottie** は双方向に対応しています: ファイル ▸ 書き出し ▸ Lottie JSON… はコンポジション（プリコンポーズ、
 シェイプ・平面・画像・テキスト・ヌルのレイヤー、イーズ付きキーフレームと空間キーフレーム、マスク、トラックマット、
@@ -209,7 +209,7 @@ FreeBSD x86_64 の tarball、そして Web ビルド。[ダウンロード](#ダ
 ネイティブに走らせたりはまだしていません。違う動きを見つけたら知らせてください。
 
 Gentoo では、コミュニティの [::snakebyte オーバーレイ](https://github.com/switch87/snakebyte-overlay) が
-Linux リリースを `media-video/effectcraft-bin` としてパッケージしています（EffectCraft チームによる
+Linux リリースを `media-video/effectcraft-bin` としてパッケージしています（MOGA Efectos チームによる
 管理ではありません）:
 
 ```sh
@@ -238,7 +238,7 @@ cargo xtask web --serve 8765                # the browser build on http://127.0.
 
 ## 現状
 
-EffectCraft は若いプロジェクトです。最初のコミットは 2026年10月1日でした。308個のエフェクトを含む
+MOGA Efectos は若いプロジェクトです。最初のコミットは 2026年10月1日でした。308個のエフェクトを含む
 幅広い機能がありますが、機能の幅広さと、あらゆるエッジケースへの完全な対応はイコールではありません。
 今は、いろいろ試して、壊れたところを教えてもらうのに向いています。クライアント向けの本番制作で使うことはまだ
 おすすめしません。とくに:
@@ -253,7 +253,7 @@ EffectCraft は若いプロジェクトです。最初のコミットは 2026年
   ダウンロード）を、フェイストラッキングは Google の MediaPipe Face Landmarker（設定 ▸ フェイストラッキングにある
   任意の3.8MBのダウンロード）を使えます。どちらも評価と調整の途上です。
 
-EffectCraft は **アルファ版**です。[docs/target-app-parity.md](docs/target-app-parity.md) で追跡している
+MOGA Efectos は **アルファ版**です。[docs/target-app-parity.md](docs/target-app-parity.md) で追跡している
 機能のおよそ91%が存在し、本格的なプロの制作に使える状態までの道のりは45%ほどと見ています。
 [ROADMAP](ROADMAP.md) に計画、[docs/target-app-parity.md](docs/target-app-parity.md) に測定、
 [docs/gaps.md](docs/gaps.md) に既知の不足がすべてあります。Web ビルド（[docs/web.md](docs/web.md)）は
@@ -268,12 +268,12 @@ EffectCraft は **アルファ版**です。[docs/target-app-parity.md](docs/tar
   プリセット、コードは決して読みません。GPL のプロジェクトからコードを写すこともありません。
   詳しい規則は [AGENTS.md](AGENTS.md) にあります。
 - **プライバシー優先がデフォルトです。** テレメトリーはなく、自分で頼まない限りネットワークにも出ません。
-- **ひとつのファミリー。** EffectCraft は時間モデルとテキストエンジンの設計を FilmCraft と共有し、
+- **ひとつのファミリー。** MOGA Efectos は時間モデルとテキストエンジンの設計を FilmCraft と共有し、
   映像と音声のコーデックもそこから得ています。
 
 ## ダウンロード
 
-**EffectCraft が初めてなら？** [getartcraft.com の EffectCraft ページ](https://getartcraft.com/apps/effectcraft)からダウンロードしてください。いちばん簡単な入れかたです。
+**MOGA Efectos が初めてなら？** [getartcraft.com の MOGA Efectos ページ](https://getartcraft.com/apps/effectcraft)からダウンロードしてください。いちばん簡単な入れかたです。
 
 **特定のビルドや形式が欲しいなら？** GitHub の [最新リリース](https://github.com/storytold/effectcraft/releases/latest)には下のすべてのビルドが、[すべてのリリース](https://github.com/storytold/effectcraft/releases)には以前のバージョンとその説明があります。ファイル名の `<ver>` はバージョン番号で、`SHA256SUMS.txt` にすべてのファイルのチェックサムがあります。
 
@@ -287,10 +287,10 @@ EffectCraft は **アルファ版**です。[docs/target-app-parity.md](docs/tar
 
 インストーラーと実行ファイルはコード署名されています。インストーラーは、誰のために、どこに
 インストールするかを尋ねます。既定では自分のアカウントのためだけに、管理者の確認なしで
-`%LOCALAPPDATA%\Programs\ArtCraft\EffectCraft` に入り、「Everyone on this computer」なら
-`C:\Program Files\ArtCraft\EffectCraft`（32ビット版は `Program Files (x86)`）に入ります。
+`%LOCALAPPDATA%\Programs\ArtCraft\MOGA Efectos` に入り、「Everyone on this computer」なら
+`C:\Program Files\ArtCraft\MOGA Efectos`（32ビット版は `Program Files (x86)`）に入ります。
 以降のバージョンは同じフォルダに入ります。選んだフォルダへサイレントにインストールするには:
-`msiexec /i effectcraft-<ver>-windows-x64.msi /qn INSTALLFOLDER="D:\Apps\EffectCraft"`。
+`msiexec /i effectcraft-<ver>-windows-x64.msi /qn INSTALLFOLDER="D:\Apps\MOGA Efectos"`。
 サイレントインストールは既定でユーザー単位です。`INSTALLFOLDER` が選ぶのはフォルダであり、
 誰のために入れるかではありません。全ユーザー向けに入れるには、管理者権限のターミナルか展開ツールから
 `ALLUSERS=1` を付けてください。
@@ -318,7 +318,7 @@ RISC-V 64ビット: `effectcraft-<ver>-linux-riscv64.tar.gz`（tarball のみ。
 **Linux でのファイルのドラッグ＆ドロップ:** 現在の eframe/winit 0.30 のネイティブ Wayland バックエンドは、
 ファイルのホバーやドロップのイベントを届けません。Hyprland などのネイティブ Wayland セッションでは、
 **ファイル ▸ 読み込み ▸ ファイル…**（複数ファイルを受け付けます）を使ってください。XWayland が入っていて
-`DISPLAY` が設定されているなら、XWayland 経由で EffectCraft を起動してください:
+`DISPLAY` が設定されているなら、XWayland 経由で MOGA Efectos を起動してください:
 
 ```sh
 env -u WAYLAND_DISPLAY effectcraft
@@ -343,7 +343,7 @@ env -u WAYLAND_DISPLAY effectcraft
 
 ## Crafting Apps
 
-EffectCraft は **Crafting Apps** のひとつです。[ArtCraft](https://getartcraft.com/)
+MOGA Efectos は **Crafting Apps** のひとつです。[ArtCraft](https://getartcraft.com/)
 チームによる無料のオープンソースの制作ツールで、どれも Rust で一から書かれ、単体で成り立ちます。
 
 | | アプリ | 用途 | コード | 詳細 |
@@ -353,7 +353,7 @@ EffectCraft は **Crafting Apps** のひとつです。[ArtCraft](https://getart
 | <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | 動画編集、カラー、音 | [GitHub](https://github.com/storytold/filmcraft) | [ウェブサイト](https://getartcraft.com/apps/filmcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | 写真ライブラリと RAW 現像 | [GitHub](https://github.com/storytold/lightcraft) | [ウェブサイト](https://getartcraft.com/apps/lightcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | PDF の閲覧、整理、保護 | [GitHub](https://github.com/storytold/pdfcraft) | [ウェブサイト](https://getartcraft.com/apps/pdfcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | モーショングラフィックスと視覚効果 | [GitHub](https://github.com/storytold/effectcraft) | [ウェブサイト](https://getartcraft.com/apps/effectcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ec.moga.efectos.png" alt="" width="32" height="32"> | **MOGA Efectos** | モーショングラフィックスと視覚効果 | [GitHub](https://github.com/storytold/effectcraft) | [ウェブサイト](https://getartcraft.com/apps/effectcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | ページレイアウトと出版 | [GitHub](https://github.com/storytold/designcraft) | [ウェブサイト](https://getartcraft.com/apps/designcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/figcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.figcraft.png" alt="" width="32" height="32"> | **FigCraft** | インターフェースデザインとプロトタイピング | [GitHub](https://github.com/storytold/figcraft) | [ウェブサイト](https://getartcraft.com/apps/figcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/wordcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.wordcraft.png" alt="" width="32" height="32"> | **WordCraft** | ワープロと文書 | [GitHub](https://github.com/storytold/wordcraft) | [ウェブサイト](https://getartcraft.com/apps/wordcraft) |
@@ -388,19 +388,19 @@ EffectCraft は **Crafting Apps** のひとつです。[ArtCraft](https://getart
   <a href="https://discord.gg/artcraft"><b>discord.gg/artcraft</b></a> ·
   <a href="https://getartcraft.com/">getartcraft.com</a> ·
   <a href="https://getartcraft.com/apps">Crafting Apps</a> ·
-  <a href="https://getartcraft.com/apps/effectcraft">EffectCraft</a>
+  <a href="https://getartcraft.com/apps/effectcraft">MOGA Efectos</a>
 </p>
 
 ## ライセンスとクレジット
 
-EffectCraft は [MIT](LICENSE-MIT) または [Apache-2.0](LICENSE-APACHE) のデュアルライセンスで、どちらかを選べます。
-Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors. 必要な表示は [NOTICE](NOTICE) にあります。
+MOGA Efectos は [MIT](LICENSE-MIT) または [Apache-2.0](LICENSE-APACHE) のデュアルライセンスで、どちらかを選べます。
+Copyright (c) 2026 ArtCraft Team and the MOGA Efectos contributors. 必要な表示は [NOTICE](NOTICE) にあります。
 
 同梱のフォント、アイコン、画像、その他のアセットは、それぞれのオープンライセンスを保ちます。
 ひとつひとつが作者、出所、ライセンスとともに [ATTRIBUTION.md](ATTRIBUTION.md) に並んでいます。
 
 [`docs/brand/`](docs/brand/) にある ArtCraft の名称、ワードマーク、ロゴは ArtCraft チームの商標で、
-このライセンスの対象ではありません。変更せずに、このリポジトリと EffectCraft の一部としてのみ、
+このライセンスの対象ではありません。変更せずに、このリポジトリと MOGA Efectos の一部としてのみ、
 [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt) のもとで使えます。
 フォークや改変版はこれらを取り除かなければなりません。
 

@@ -1,6 +1,6 @@
-# Driving EffectCraft from agents
+# Driving MOGA Efectos from agents
 
-Everything in EffectCraft is an engine command with a stable id and JSON params. Menus, shortcuts,
+Everything in MOGA Efectos is an engine command with a stable id and JSON params. Menus, shortcuts,
 panel gestures, the CLI, the control channel and MCP all go through the same commands, so anything a
 user can do, an agent can do too. There are three ways in:
 
@@ -10,7 +10,7 @@ limits. This guard does not change ordinary-file overwrite defaults or add anoth
 
 | Interface | Best for | Needs a window |
 |---|---|---|
-| **MCP** (`effectcraft-cli mcp`) | Claude Code and other MCP clients | the open window while the ArtCraft Launcher lets agents use EffectCraft, otherwise headless |
+| **MCP** (`effectcraft-cli mcp`) | Claude Code and other MCP clients | the open window while the ArtCraft Launcher lets agents use MOGA Efectos, otherwise headless |
 | **CLI** (`effectcraft-cli exec/get/set/...`) | one-shot scripting and CI; JSON output with `--json` | no |
 | **Control channel** (`effectcraft --control 9877`) | driving and seeing the live UI; see [control-protocol.md](control-protocol.md) | yes |
 
@@ -24,8 +24,8 @@ so they apply directly to the live session instead of going through a file round
 
 The ArtCraft Launcher has one switch for every Craft app: **Settings › AI agents › Let AI agents
 use Craft apps**. Turning it on registers the suite once in your MCP clients (Claude Desktop,
-Claude Code, Cursor, LM Studio). EffectCraft writes no client configuration of its own. While the
-switch names EffectCraft (behind the suite's `AI-MCP` flag):
+Claude Code, Cursor, LM Studio). MOGA Efectos writes no client configuration of its own. While the
+switch names MOGA Efectos (behind the suite's `AI-MCP` flag):
 
 - **The open window serves agents.** It listens on `127.0.0.1` with a per-launch token and
   publishes where in its settings folder (`agent-connection.json`, which holds the port, the
@@ -33,21 +33,21 @@ switch names EffectCraft (behind the suite's `AI-MCP` flag):
   removes the file. A file left behind by a crash is removed at the next start. This is the shared
   `craft_automation::agents::AgentLink`; see [control-protocol.md](control-protocol.md#agents-channel).
 - **Plain `effectcraft-cli mcp` finds it** on every tool call, so the client's configuration holds no
-  port and no token, and EffectCraft may start, quit or change port while the client stays
+  port and no token, and MOGA Efectos may start, quit or change port while the client stays
   connected. The CLI checks that the window holds the token before it sends anything (challenge
-  handshake). While agents aren't let in, the session runs headless. While they are and EffectCraft
+  handshake). While agents aren't let in, the session runs headless. While they are and MOGA Efectos
   is closed, the closed-app choice below decides. A session that went headless stays headless.
-- **When EffectCraft is closed**, Settings › AI Agents decides:
-  - start EffectCraft and wait (the default);
+- **When MOGA Efectos is closed**, Settings › AI Agents decides:
+  - start MOGA Efectos and wait (the default);
   - use a session without a window, with the agent folders;
-  - report "EffectCraft isn't running: open it, then try again."
+  - report "MOGA Efectos isn't running: open it, then try again."
 
   `--when-closed launch|headless|error` overrides the setting for one session, and `--headless`
   never uses the window. So do `--autosave` and the project options (`--project`, `--demo`,
   `--empty`).
 - **Agent folders.** Agent requests open files only from the agent folders and save only into
   them, in the window too: the Automation Read and Write Folders on the Agents page, or
-  `Documents/ArtCraft/Agents/EffectCraft` (created when first used) when they are empty. The checks
+  `Documents/ArtCraft/Agents/MOGA Efectos` (created when first used) when they are empty. The checks
   are the same as for `--automation-read-root` / `--automation-write-root` (see
   [MCP conventions](mcp.md#confining-file-access)). They cover each command an agent runs, and the
   commands its queued keys and clicks run until they have been applied. A screenshot or frame
@@ -115,13 +115,13 @@ The release packages ship `effectcraft-cli` alongside the desktop app, so no bui
 
 | Install | CLI |
 |---|---|
-| Windows (MSI) | `%LOCALAPPDATA%\Programs\ArtCraft\EffectCraft\effectcraft-cli.exe` by default (`C:\Program Files\ArtCraft\EffectCraft\effectcraft-cli.exe` for an all-users install, under `Program Files (x86)` instead for the 32-bit build, or wherever you installed it otherwise), not on `PATH` |
+| Windows (MSI) | `%LOCALAPPDATA%\Programs\ArtCraft\MOGA Efectos\effectcraft-cli.exe` by default (`C:\Program Files\ArtCraft\MOGA Efectos\effectcraft-cli.exe` for an all-users install, under `Program Files (x86)` instead for the 32-bit build, or wherever you installed it otherwise), not on `PATH` |
 | Linux (deb, rpm) | `/usr/bin/effectcraft-cli` |
-| macOS | `EffectCraft.app/Contents/MacOS/effectcraft-cli` inside the app, or the separate `effectcraft-cli-<version>-macos-<arch>.zip` release asset |
+| macOS | `MOGA Efectos.app/Contents/MacOS/effectcraft-cli` inside the app, or the separate `effectcraft-cli-<version>-macos-<arch>.zip` release asset |
 
 ```sh
 # Windows (PowerShell), default install folder
-claude mcp add effectcraft -- "$env:LOCALAPPDATA\Programs\ArtCraft\EffectCraft\effectcraft-cli.exe" mcp
+claude mcp add effectcraft -- "$env:LOCALAPPDATA\Programs\ArtCraft\MOGA Efectos\effectcraft-cli.exe" mcp
 # Linux, or macOS with the CLI unzipped onto PATH
 claude mcp add effectcraft -- effectcraft-cli mcp
 ```
@@ -138,9 +138,9 @@ and transport errors also flush outstanding changes. Queries do not rotate the s
 A failed checkpoint adds a warning to the tool reply; the edit remains in memory and the next
 call retries. Use `save_project {path}` to a writable location before disconnecting if warned.
 
-Each server has its own folder under `<config directory>/EffectCraft Auto-Save/MCP/` (or
+Each server has its own folder under `<config directory>/MOGA Efectos Auto-Save/MCP/` (or
 `<custom Auto-Save folder>/MCP/`). A session given `--automation-write-root` keeps it under
-`<first write root>/EffectCraft Auto-Save/MCP/` instead, so it writes nothing outside its roots;
+`<first write root>/MOGA Efectos Auto-Save/MCP/` instead, so it writes nothing outside its roots;
 with only `--automation-read-root`, `--autosave` is refused. The maximum-version setting applies
 within that folder.
 `--autosave` enables these checkpoints regardless of the desktop's Auto-Save toggle and interval;
@@ -797,7 +797,7 @@ On Linux and the BSDs the system font folders are `/usr/share/fonts`, `/usr/loca
 every `<dir>` the fontconfig configuration names (`/etc/fonts/fonts.conf` with its includes,
 `~/.config/fontconfig/fonts.conf`) and, in the Flatpak, the host's fonts under `/run/host`. The
 Flatpak can't see other folders; grant one with
-`flatpak override --user --filesystem=<dir>:ro --env=EFFECTCRAFT_FONT_DIRS=<dir> ai.storyteller.effectcraft`.
+`flatpak override --user --filesystem=<dir>:ro --env=EFFECTCRAFT_FONT_DIRS=<dir> ec.moga.efectos`.
 
 In expressions, `text.sourceText.style` / `getStyleAt(i, t)` read styles and the setters
 (`setFontSize(v, start?, count?)`, `setFillColor`, `setText`, `setJustification`…) return a
@@ -1029,7 +1029,7 @@ frames outside the parent trims. Extending the clip cannot recover frames beyond
 composition bounds. When `hasTrimmedMedia` is true, check the entire movie before
 sharing it. The completion message also flags those extra frames.
 If it cannot be rendered, export fails. With `prerender: "none"`, the timeline uses the master values and reports a warning.
-On desktop, each pre-render gets a fresh `EffectCraft-Media-*` folder beside the
+On desktop, each pre-render gets a fresh `MOGA Efectos-Media-*` folder beside the
 timeline. Move those folders with the document. Older exports can also have loose movies
 beside the timeline. Formats with absolute paths may require you to relink the movies.
 On success, `prerendered` lists the movies for this export. A failed or cancelled
@@ -1098,7 +1098,7 @@ Where scripts come from:
   saves are not in it; commands a script or `file.runScript` ran are covered by that one step.
   A successful Revert starts a new replay boundary at the saved file it reopened.
 - `help.exportRepro {path?}` saves the same for a bug report, by default to `Repros/` in the
-  settings folder (macOS `~/Library/Application Support/EffectCraft/Repros`, next to `Logs/`).
+  settings folder (macOS `~/Library/Application Support/MOGA Efectos/Repros`, next to `Logs/`).
   Confined automation must give an explicit path inside a write root; `journal.export {}`
   remains available because it only returns the script in memory.
 - **Crash repros**: when the last-resort guard catches a panic in a command, the app writes
@@ -1146,7 +1146,7 @@ composition itself at any zoom.
 ### Effects & Presets
 
 The native Effects & Presets panel's options menu includes **Copy Presets Folder Path**. It copies
-the folder the panel scans: `EC_PRESETS_DIR` when set, otherwise `~/Documents/EffectCraft/Presets`
+the folder the panel scans: `EC_PRESETS_DIR` when set, otherwise `~/Documents/MOGA Efectos/Presets`
 using `HOME` or `USERPROFILE`. Relative paths are resolved to an absolute path. The folder may
 not exist yet; this action does not create it.
 Over the live UI control channel, `ui.menu.invoke {"id":"effects.copyPresetsFolderPath"}` copies

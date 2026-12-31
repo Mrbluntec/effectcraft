@@ -1006,7 +1006,7 @@ fn a_confined_session_keeps_its_checkpoints_inside_its_write_root() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
-/// CodeRabbit on #4704: an `EffectCraft Auto-Save` link in the write root that leads outside it is
+/// CodeRabbit on #4704: an `MOGA Efectos Auto-Save` link in the write root that leads outside it is
 /// refused, so a confined session writes no checkpoint through it.
 #[cfg(unix)]
 #[test]

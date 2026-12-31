@@ -17,7 +17,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "ai.storyteller.effectcraft.nightly"
+IDENTIFIER = "ec.moga.efectos.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 VERSION = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)-nightly\.([0-9]{8})\.[0-9]+\.[0-9]+\.g([0-9a-f]{12})\Z")
 
@@ -33,10 +33,10 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="EffectCraft Nightly",
-        CFBundleName="EffectCraft Nightly",
+        CFBundleDisplayName="MOGA Efectos Nightly",
+        CFBundleName="MOGA Efectos Nightly",
         CFBundleIdentifier=IDENTIFIER,
-        CFBundleExecutable="EffectCraft",
+        CFBundleExecutable="MOGA Efectos",
         CFBundleIconFile="effectcraft-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],

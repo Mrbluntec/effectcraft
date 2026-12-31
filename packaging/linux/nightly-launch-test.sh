@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validate the launcher inside the flat Nightly tar without building or opening EffectCraft.
+# Validate the launcher inside the flat Nightly tar without building or opening MOGA Efectos.
 #
 # That launcher is the canonical shared template (craft-common-actions scripts/nightly-launcher.sh.in),
 # which the nightly producer accepts byte for byte: it starts `effectcraft-bin` beside itself on the
@@ -24,7 +24,7 @@ chmod 755 "$stage/effectcraft"
 
 # A fixed profile base keeps the recorded arguments exactly comparable.
 export XDG_DATA_HOME="$work/xdg-data"
-identity=ai.storyteller.effectcraft.nightly
+identity=ec.moga.efectos.nightly
 profile() {
   printf '<%s>\n' --launch-profile nightly-v1 --profile-root "$XDG_DATA_HOME/$identity" -- "$@"
 }

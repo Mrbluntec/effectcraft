@@ -1,4 +1,4 @@
-//! EffectCraft's `craft-nightly` isolation specification: stable paths, environment guards,
+//! MOGA Efectos's `craft-nightly` isolation specification: stable paths, environment guards,
 //! portable markers, folder-only entries, and platform-specific extra forbidden roots.
 
 use std::ffi::OsString;
@@ -8,10 +8,10 @@ use craft_nightly::AppProfileSpec;
 use effectcraft_host::app_dirs::PORTABLE_MARKERS;
 
 pub const APP_ID: &str = "effectcraft";
-const DISPLAY_NAME: &str = "EffectCraft";
-const STABLE_DIR_NAMES: &[&str] = &["effectcraft", "EffectCraft"];
-const STABLE_PACKAGE_ID: &str = "ai.storyteller.effectcraft";
-const NIGHTLY_PACKAGE_ID: &str = "ai.storyteller.effectcraft.nightly";
+const DISPLAY_NAME: &str = "MOGA Efectos";
+const STABLE_DIR_NAMES: &[&str] = &["effectcraft", "MOGA Efectos"];
+const STABLE_PACKAGE_ID: &str = "ec.moga.efectos";
+const NIGHTLY_PACKAGE_ID: &str = "ec.moga.efectos.nightly";
 const FORBIDDEN_ENV_VARS: &[&str] = &["EFFECTCRAFT_CONFIG_DIR"];
 const FOLDER_ONLY_ENTRIES: &[&str] = &["Logs", "Plug-ins", "models", "helpers", "Caches", "Presets", "Scripts"];
 
@@ -49,7 +49,7 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
     // The stable app's folder under Documents (`presets_dir` keeps `Presets` there, from HOME,
     // else USERPROFILE). Fence the whole folder so Nightly never shares stable presets.
     if let Some(home) = non_empty_abs(env, "HOME").or_else(|| non_empty_abs(env, "USERPROFILE")) {
-        roots.push(home.join("Documents").join("EffectCraft"));
+        roots.push(home.join("Documents").join("MOGA Efectos"));
     }
 
     #[cfg(target_os = "windows")]
@@ -57,11 +57,11 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
         // The MSI's default per-user and per-machine folders (install-policy.wxi). A custom
         // install folder is not known here; the executable's own folder is fenced by craft-nightly.
         if let Some(local) = non_empty_abs(env, "LOCALAPPDATA").or_else(|| non_empty_abs(env, "USERPROFILE").map(|p| p.join("AppData").join("Local"))) {
-            roots.push(local.join("Programs").join("ArtCraft").join("EffectCraft"));
+            roots.push(local.join("Programs").join("ArtCraft").join("MOGA Efectos"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs(env, key) {
-                roots.push(base.join("ArtCraft").join("EffectCraft"));
+                roots.push(base.join("ArtCraft").join("MOGA Efectos"));
             }
         }
     }
@@ -71,7 +71,7 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
         roots.extend(["/usr/bin/effectcraft", "/usr/local/bin/effectcraft", "/opt/effectcraft"].map(PathBuf::from));
         // The stable Flatpak keeps its data in its own per-app folder.
         if let Some(home) = non_empty_abs(env, "HOME") {
-            roots.push(home.join(".var/app/ai.storyteller.effectcraft"));
+            roots.push(home.join(".var/app/ec.moga.efectos"));
         }
     }
 
@@ -79,11 +79,11 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
     {
         if let Some(home) = non_empty_abs(env, "HOME") {
             let library = home.join("Library");
-            roots.push(library.join("Preferences/ai.storyteller.effectcraft.plist"));
-            roots.push(library.join("Saved Application State/ai.storyteller.effectcraft.savedState"));
-            roots.push(home.join("Applications/EffectCraft.app"));
+            roots.push(library.join("Preferences/ec.moga.efectos.plist"));
+            roots.push(library.join("Saved Application State/ec.moga.efectos.savedState"));
+            roots.push(home.join("Applications/MOGA Efectos.app"));
         }
-        roots.push(PathBuf::from("/Applications/EffectCraft.app"));
+        roots.push(PathBuf::from("/Applications/MOGA Efectos.app"));
     }
 
     roots
@@ -112,29 +112,29 @@ mod tests {
         env.insert("ProgramFiles", program_files.clone().into_os_string());
 
         let spec = spec_with_env(|key| env.get(key).cloned());
-        assert!(spec.extra_forbidden_roots.contains(&home.join("Documents").join("EffectCraft")));
+        assert!(spec.extra_forbidden_roots.contains(&home.join("Documents").join("MOGA Efectos")));
 
         #[cfg(all(unix, not(target_os = "macos")))]
         {
             assert!(spec.extra_forbidden_roots.contains(&std::path::PathBuf::from("/usr/bin/effectcraft")));
             assert!(spec.extra_forbidden_roots.contains(&std::path::PathBuf::from("/usr/local/bin/effectcraft")));
             assert!(spec.extra_forbidden_roots.contains(&std::path::PathBuf::from("/opt/effectcraft")));
-            assert!(spec.extra_forbidden_roots.contains(&home.join(".var/app/ai.storyteller.effectcraft")));
+            assert!(spec.extra_forbidden_roots.contains(&home.join(".var/app/ec.moga.efectos")));
         }
 
         #[cfg(target_os = "macos")]
         {
             let library = home.join("Library");
-            assert!(spec.extra_forbidden_roots.contains(&library.join("Preferences/ai.storyteller.effectcraft.plist")));
-            assert!(spec.extra_forbidden_roots.contains(&library.join("Saved Application State/ai.storyteller.effectcraft.savedState")));
-            assert!(spec.extra_forbidden_roots.contains(&home.join("Applications/EffectCraft.app")));
-            assert!(spec.extra_forbidden_roots.contains(&std::path::PathBuf::from("/Applications/EffectCraft.app")));
+            assert!(spec.extra_forbidden_roots.contains(&library.join("Preferences/ec.moga.efectos.plist")));
+            assert!(spec.extra_forbidden_roots.contains(&library.join("Saved Application State/ec.moga.efectos.savedState")));
+            assert!(spec.extra_forbidden_roots.contains(&home.join("Applications/MOGA Efectos.app")));
+            assert!(spec.extra_forbidden_roots.contains(&std::path::PathBuf::from("/Applications/MOGA Efectos.app")));
         }
 
         #[cfg(target_os = "windows")]
         {
-            assert!(spec.extra_forbidden_roots.contains(&local.join("Programs").join("ArtCraft").join("EffectCraft")));
-            assert!(spec.extra_forbidden_roots.contains(&program_files.join("ArtCraft").join("EffectCraft")));
+            assert!(spec.extra_forbidden_roots.contains(&local.join("Programs").join("ArtCraft").join("MOGA Efectos")));
+            assert!(spec.extra_forbidden_roots.contains(&program_files.join("ArtCraft").join("MOGA Efectos")));
         }
     }
 
@@ -162,8 +162,8 @@ mod tests {
         env.insert("HOME", fake_home.clone().into_os_string());
         let spec = spec_with_env(|key| env.get(key).cloned());
 
-        // Stable Documents/EffectCraft fence is enforced before directory creation.
-        let presets_overlap = fake_home.join("Documents/EffectCraft/nightly");
+        // Stable Documents/MOGA Efectos fence is enforced before directory creation.
+        let presets_overlap = fake_home.join("Documents/MOGA Efectos/nightly");
         assert!(matches!(validate_and_prepare_root(&presets_overlap, &spec), Err(ProfileError::ForbiddenRootOverlap { .. })));
         assert!(!presets_overlap.exists());
 

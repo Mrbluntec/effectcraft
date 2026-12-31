@@ -41,8 +41,8 @@ class NightlyMetadata(unittest.TestCase):
         for key in POLICY.ASSOCIATIONS:
             self.assertNotIn(key, rendered)
         self.assertNotEqual(rendered["CFBundleIdentifier"], stable["CFBundleIdentifier"])
-        self.assertEqual(rendered["CFBundleIdentifier"], "ai.storyteller.effectcraft.nightly")
-        self.assertEqual(rendered["CFBundleExecutable"], "EffectCraft")
+        self.assertEqual(rendered["CFBundleIdentifier"], "ec.moga.efectos.nightly")
+        self.assertEqual(rendered["CFBundleExecutable"], "MOGA Efectos")
         self.assertEqual(rendered["EffectCraftVersion"], VERSION)
         self.assertEqual(rendered["EffectCraftBuildCommit"], COMMIT)
         self.assertTrue(VERSION.startswith(rendered["CFBundleVersion"] + "-nightly."))

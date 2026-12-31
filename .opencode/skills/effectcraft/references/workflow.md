@@ -1,10 +1,10 @@
-# Connect OpenCode and export from EffectCraft
+# Connect OpenCode and export from MOGA Efectos
 
 ## Connection
 
-OpenCode discovers the skill automatically in the EffectCraft checkout. To use it from another project, copy the whole skill directory to that project's `.opencode/skills/` or to `~/.config/opencode/skills/` for user-wide discovery. Register the EffectCraft MCP server separately.
+OpenCode discovers the skill automatically in the MOGA Efectos checkout. To use it from another project, copy the whole skill directory to that project's `.opencode/skills/` or to `~/.config/opencode/skills/` for user-wide discovery. Register the MOGA Efectos MCP server separately.
 
-For OpenCode V2, add the following server under `mcp.servers` in `opencode.json`. Replace the paths with the installed CLI and existing folders for inputs and outputs. Remove `--headless` if the intended target is the open EffectCraft window and the ArtCraft Launcher is configured to let agents use it.
+For OpenCode V2, add the following server under `mcp.servers` in `opencode.json`. Replace the paths with the installed CLI and existing folders for inputs and outputs. Remove `--headless` if the intended target is the open MOGA Efectos window and the ArtCraft Launcher is configured to let agents use it.
 
 ```json
 {
@@ -25,11 +25,11 @@ For OpenCode V2, add the following server under `mcp.servers` in `opencode.json`
 }
 ```
 
-Run `opencode mcp list` to check the connection. Ask OpenCode to load the `effectcraft` skill. In a connected session, call `get_state` to see the running EffectCraft version and `agent_folders` to see which roots apply. Headless edits apply to that server's document. Desktop edits apply to the open window.
+Run `opencode mcp list` to check the connection. Ask OpenCode to load the `effectcraft` skill. In a connected session, call `get_state` to see the running MOGA Efectos version and `agent_folders` to see which roots apply. Headless edits apply to that server's document. Desktop edits apply to the open window.
 
 - [OpenCode skill discovery](https://opencode.ai/docs/skills/)
 - [OpenCode MCP server configuration](https://opencode.ai/docs/mcp-servers/)
-- [EffectCraft agent and CLI guide](https://github.com/storytold/effectcraft/blob/main/docs/agents.md)
+- [MOGA Efectos agent and CLI guide](https://github.com/storytold/effectcraft/blob/main/docs/agents.md)
 
 ## Edit and verify a composition
 
@@ -42,11 +42,11 @@ Save the project to a full `.ecproj` path inside the write root. Use `render_pre
 
 ## Desktop automation limits
 
-On Wayland, a successful `ui.resize` reply means EffectCraft sent a resize request. Check the actual viewer size before using screen coordinates because the compositor can leave the window unchanged. Keep the current window size for screenshots. For edits such as renaming a layer or changing text, prefer the corresponding engine command with explicit values and read them back. When you need a dialog, check the text field after sending a shortcut or typing.
+On Wayland, a successful `ui.resize` reply means MOGA Efectos sent a resize request. Check the actual viewer size before using screen coordinates because the compositor can leave the window unchanged. Keep the current window size for screenshots. For edits such as renaming a layer or changing text, prefer the corresponding engine command with explicit values and read them back. When you need a dialog, check the text field after sending a shortcut or typing.
 
 ## Lottie interchange
 
-Keep the `.ecproj` as the editable project. After `file.exportLottie`, inspect its `warnings` for effects, cameras, audio, footage or other content the format cannot express. When comparing an import with the original, import into a separate project, check its own warnings and compare preview frames at important keyframes. Use the render queue when the deliverable needs the full EffectCraft render.
+Keep the `.ecproj` as the editable project. After `file.exportLottie`, inspect its `warnings` for effects, cameras, audio, footage or other content the format cannot express. When comparing an import with the original, import into a separate project, check its own warnings and compare preview frames at important keyframes. Use the render queue when the deliverable needs the full MOGA Efectos render.
 
 ## Verification coverage
 

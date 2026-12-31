@@ -51,7 +51,7 @@ fn checked_frame(rate: FrameRate, frame: i64) -> std::result::Result<i64, String
     Ok(frame)
 }
 
-/// EffectCraft counts overflowing fields as nominal frames, even in a drop-frame
+/// MOGA Efectos counts overflowing fields as nominal frames, even in a drop-frame
 /// composition. Valid labels still use the composition's drop-frame setting.
 fn typed_frame(text: &str, rate: FrameRate, drop_frame: bool, current: i64) -> std::result::Result<i64, String> {
     let text = text.trim();

@@ -1,10 +1,10 @@
 # MCP conventions
 
-Run `effectcraft-cli mcp`: it reaches the open EffectCraft window while the ArtCraft Launcher's
-Settings › AI agents switch lets agents use EffectCraft, runs headless while it doesn't, and
-follows the closed-app choice while it does and EffectCraft is closed
+Run `effectcraft-cli mcp`: it reaches the open MOGA Efectos window while the ArtCraft Launcher's
+Settings › AI agents switch lets agents use MOGA Efectos, runs headless while it doesn't, and
+follows the closed-app choice while it does and MOGA Efectos is closed
 ([agents.md](agents.md#agents-in-the-open-window)). `--headless` always runs headless, and
-`--when-closed launch|headless|error` chooses what happens while EffectCraft is closed.
+`--when-closed launch|headless|error` chooses what happens while MOGA Efectos is closed.
 `effectcraft-cli mcp --bridge 9877` (deprecated) still drives a desktop app started with
 `--control 9877`.
 
@@ -53,7 +53,7 @@ When you supply automation roots and MCP reaches a desktop window (including via
 the window cannot enforce those extra roots on footage paths it discovers itself.
 Use `--headless` to open, import or revert a project, or to check, relink, replace or
 reload footage. Remove `--bridge PORT` if present. The bridge refuses these commands
-even inside a batch. Importing an EffectCraft or After Effects project checks its
+even inside a batch. Importing an MOGA Efectos or After Effects project checks its
 references, so a single project in a mixed `file.import` request blocks the whole
 request. You can still import ordinary footage separately.
 
@@ -96,7 +96,7 @@ Each tool has a title and read-only, destructive, idempotent and
 open-world hints. Tools with an optional output path are conservatively annotated as file writers.
 
 Unknown top-level tool argument keys return JSON-RPC `-32602` naming the key and accepted
-arguments. EffectCraft already rejects unknown engine command parameters; that behaviour is
+arguments. MOGA Efectos already rejects unknown engine command parameters; that behaviour is
 preserved. Tool failures (including escaped panics) return `isError: true`, and so does any JSON
 result with a `failed` count above zero (a `command_batch` / `batch` with a failed step, a
 render whose queue items did not all finish), even though the other steps or items succeeded:

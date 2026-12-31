@@ -16,7 +16,7 @@
 //! | Key | What |
 //! |---|---|
 //! | `config/<name>` | settings (`prefs.json`), shortcut presets, the recovery sentinel, the session snapshot |
-//! | `files<path>` | the virtual file table: imported media, saved projects, auto-saves (`/EffectCraft Auto-Save/…`) |
+//! | `files<path>` | the virtual file table: imported media, saved projects, auto-saves (`/MOGA Efectos Auto-Save/…`) |
 //!
 //! Render Queue outputs and timeline packages download without persisting in browser storage.
 //!
@@ -1005,7 +1005,7 @@ pub enum FileKind {
     Project,
     /// Imported footage and everything else.
     Media,
-    /// Auto-saves (`/EffectCraft Auto-Save/…`, or `… auto-save N.ecproj`).
+    /// Auto-saves (`/MOGA Efectos Auto-Save/…`, or `… auto-save N.ecproj`).
     AutoSave,
 }
 
@@ -1034,7 +1034,7 @@ impl FileKind {
 }
 
 /// Settings and friends ([`ConfigStore`]) in the store; auto-saves ([`FileOps`]) in its file
-/// table, under `/` (untitled projects auto-save to `/EffectCraft Auto-Save/`).
+/// table, under `/` (untitled projects auto-save to `/MOGA Efectos Auto-Save/`).
 pub struct WebConfig {
     store: Arc<Store>,
     files: WebFiles,
@@ -1529,7 +1529,7 @@ mod tests {
         s.put_file("/a.ecproj", Arc::from(&b"proj"[..]), true);
         s.put_file("/clip.mp4", Arc::from(&b"0123456789"[..]), true);
         s.put_file("/still.png", Arc::from(&b"px"[..]), true);
-        s.put_file("/EffectCraft Auto-Save/a auto-save 1.ecproj", Arc::from(&b"auto"[..]), true);
+        s.put_file("/MOGA Efectos Auto-Save/a auto-save 1.ecproj", Arc::from(&b"auto"[..]), true);
         s.put_file("/render.gif", Arc::from(&b"out"[..]), false);
         let u = s.usage();
         assert_eq!(u["projects"], serde_json::json!({"count": 1, "bytes": 4}));
@@ -1980,10 +1980,10 @@ mod tests {
         c.write("session.lock", "{}").unwrap();
         assert!(s.files().is_empty());
         let fs = c.files();
-        fs.write(Path::new("/EffectCraft Auto-Save/P auto-save 1.ecproj"), b"{}").unwrap();
-        fs.write(Path::new("/EffectCraft Auto-Save/P auto-save 2.ecproj"), b"{}").unwrap();
+        fs.write(Path::new("/MOGA Efectos Auto-Save/P auto-save 1.ecproj"), b"{}").unwrap();
+        fs.write(Path::new("/MOGA Efectos Auto-Save/P auto-save 2.ecproj"), b"{}").unwrap();
         fs.write(Path::new("/other.ecproj"), b"{}").unwrap();
-        let mut names: Vec<String> = fs.list(Path::new("/EffectCraft Auto-Save")).into_iter().map(|e| e.0).collect();
+        let mut names: Vec<String> = fs.list(Path::new("/MOGA Efectos Auto-Save")).into_iter().map(|e| e.0).collect();
         names.sort();
         assert_eq!(names, ["P auto-save 1.ecproj", "P auto-save 2.ecproj"]);
         assert!(fs.is_file(Path::new("/other.ecproj")));
@@ -1997,8 +1997,8 @@ mod tests {
             [
                 "config/prefs.json",
                 "config/session.lock",
-                "files/EffectCraft Auto-Save/P auto-save 1.ecproj",
-                "files/EffectCraft Auto-Save/P auto-save 2.ecproj",
+                "files/MOGA Efectos Auto-Save/P auto-save 1.ecproj",
+                "files/MOGA Efectos Auto-Save/P auto-save 2.ecproj",
                 "files/other.ecproj"
             ]
         );
@@ -2018,7 +2018,7 @@ mod tests {
         a.execute("comp.new", json!({"name": "C"})).unwrap();
         // Untitled: the auto-save lands in the store's file table.
         let p = a.autosave_now().unwrap();
-        assert_eq!(Path::new(&p), Path::new("/EffectCraft Auto-Save/Untitled Project auto-save 1.ecproj"));
+        assert_eq!(Path::new(&p), Path::new("/MOGA Efectos Auto-Save/Untitled Project auto-save 1.ecproj"));
         assert!(s.file(&path_str(Path::new(&p))).is_some());
         // The tab closes without a clean exit: the next visit offers the auto-save.
         let mut b = Session { config: Some(Arc::new(WebConfig::new(s.clone()))), ..Default::default() };

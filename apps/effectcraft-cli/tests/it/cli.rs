@@ -1699,7 +1699,7 @@ fn replay_accepts_a_utf8_bom() {
 
 // ---------------------------------------------------------------- mcp in the open window
 
-/// One `tools/call` to `mcp` with `args`, the launcher's switch on and naming EffectCraft, in a
+/// One `tools/call` to `mcp` with `args`, the launcher's switch on and naming MOGA Efectos, in a
 /// settings folder with no window whose agent folder is `<root>/agents` (so the system's
 /// Documents folder isn't touched): the tool's result.
 fn live_mcp_call(args: &[&str], tool: &str) -> (Value, String) {
@@ -1710,7 +1710,7 @@ fn live_mcp_call(args: &[&str], tool: &str) -> (Value, String) {
     }
     std::fs::write(config.join("agents.json"), json!({"readRoot": agents, "writeRoot": agents}).to_string()).unwrap();
     let cli = std::path::absolute(crate::binary()).unwrap();
-    let apps = json!({"version": 1, "apps": [{"id": "effectcraft", "name": "EffectCraft", "command": cli, "args": ["mcp"]}]});
+    let apps = json!({"version": 1, "apps": [{"id": "effectcraft", "name": "MOGA Efectos", "command": cli, "args": ["mcp"]}]});
     std::fs::write(launcher.join("apps.json"), apps.to_string()).unwrap();
     let mut child = bin()
         .arg("mcp")
@@ -1737,7 +1737,7 @@ fn live_mcp_call(args: &[&str], tool: &str) -> (Value, String) {
 fn plain_mcp_follows_the_closed_app_choice_while_the_launcher_lets_agents_in() {
     let (result, err) = live_mcp_call(&["--when-closed", "error"], "doc_inspect");
     assert_eq!(result["isError"], true, "{result} {err}");
-    assert!(result["content"][0]["text"].as_str().is_some_and(|t| t.contains("EffectCraft isn't running")), "{result}");
+    assert!(result["content"][0]["text"].as_str().is_some_and(|t| t.contains("MOGA Efectos isn't running")), "{result}");
     // Headless: the agent folders from the settings confine the session.
     let (result, err) = live_mcp_call(&["--when-closed", "headless"], "agent_folders");
     assert_eq!(result["isError"], false, "{result} {err}");

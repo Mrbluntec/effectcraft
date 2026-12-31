@@ -95,7 +95,7 @@ those values in the same reviewed change that promotes the policy to `release`.
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: default-main registration of the unsigned producer, named
-  `EffectCraft unsigned nightly`, enabled for the daily schedule (02:00 UTC) and for manual dispatch by `manual-actors`; no signing secrets
+  `MOGA Efectos unsigned nightly`, enabled for the daily schedule (02:00 UTC) and for manual dispatch by `manual-actors`; no signing secrets
   may be passed or inherited.
 - `.github/workflows/nightly-sign.yml`: top-level signer registration, enabled for manual dispatch
   on `nightly-signer`, which carries a reviewed main commit. It rejects wrong repository/event/actual branch,

@@ -1185,8 +1185,8 @@ fn effect_plugin_install_dialog_router() {
 fn save_preset_dialog_starts_in_the_presets_folder_and_creates_it() {
     use super::frontend::preset_save_default;
     let root = tempfile::tempdir().unwrap();
-    // Two levels missing, as on a first run without Documents/EffectCraft.
-    let dir = root.path().join("EffectCraft").join("Presets");
+    // Two levels missing, as on a first run without Documents/MOGA Efectos.
+    let dir = root.path().join("MOGA Efectos").join("Presets");
     let default = preset_save_default(Some(&dir));
     assert!(dir.is_dir(), "the presets folder was not created");
     assert_eq!(std::path::Path::new(default.as_ref()), dir.join("Preset.ecpreset"));
@@ -1214,7 +1214,7 @@ fn save_preset_command_asks_in_the_presets_folder_unless_given_a_path() {
     use std::sync::{Arc, Mutex};
     let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
     let root = tempfile::tempdir().unwrap();
-    let dir = root.path().join("EffectCraft").join("Presets");
+    let dir = root.path().join("MOGA Efectos").join("Presets");
     let presets = || Some(dir.clone());
     let default = dir.join("Preset.ecpreset").to_string_lossy().into_owned();
     // A path given: no dialog, and no folder made for it.

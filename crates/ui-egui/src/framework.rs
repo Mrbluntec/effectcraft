@@ -1,13 +1,13 @@
-//! The craft-ui runtime, hosted from EffectCraft's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
+//! The craft-ui runtime, hosted from MOGA Efectos's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
 //! The desktop app calls [`install`] once, [`EffectcraftApp::before_input`] in `raw_input_hook`,
 //! [`EffectcraftApp::close_path`] last in `logic`, and [`before_ui`] first in `ui`; the browser build and tests
 //! install with [`install_headless`]. The framework dialogs run on [`EffectcraftApp::framework_dialogs`] after
-//! EffectCraft's own UI.
+//! MOGA Efectos's own UI.
 //!
-//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of EffectCraft's own egui
-//! widgets has the keyboard. [`return_window_keys`] puts the window's Escape back into egui's input for EffectCraft's
+//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of MOGA Efectos's own egui
+//! widgets has the keyboard. [`return_window_keys`] puts the window's Escape back into egui's input for MOGA Efectos's
 //! own handlers (the window's plain Enter stays in egui's input); the Composition viewer is declared to the runtime with [`host_canvas`], which keeps
-//! the edit chords and the clipboard events in egui's input for EffectCraft's shortcuts.
+//! the edit chords and the clipboard events in egui's input for MOGA Efectos's shortcuts.
 
 use std::sync::{Arc, OnceLock};
 
@@ -35,7 +35,7 @@ pub use craft_ui::shell::embed::before_ui;
 /// The scripts of the interface languages, for the font stack.
 static SCRIPTS: I18nScripts = I18nScripts;
 
-/// The runtime's first font stack: egui's bundled faces and no installed system fonts. EffectCraft's own definitions
+/// The runtime's first font stack: egui's bundled faces and no installed system fonts. MOGA Efectos's own definitions
 /// ([`crate::theme::install`]) replace it before anything is drawn.
 fn ui_fonts() -> UiFonts<'static> {
     UiFonts::new(&SCRIPTS).system_fonts(SystemFonts::Off)
@@ -46,7 +46,7 @@ pub(crate) fn install_with(ctx: &egui::Context, shell: ShellInfo, windows: Arc<d
     embed::install(ctx, spec, &ui_fonts()).map(drop).map_err(|error| format!("the UI runtime could not be installed: {error}"))
 }
 
-/// Installs the runtime on the desktop window's context, once, before the first pass. EffectCraft keeps the system
+/// Installs the runtime on the desktop window's context, once, before the first pass. MOGA Efectos keeps the system
 /// title bar, so the window gets no frame decision.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn install(ctx: &egui::Context) -> Result<(), String> {
@@ -61,16 +61,16 @@ pub fn install_headless(ctx: &egui::Context) {
     }
 }
 
-/// Who EffectCraft is to the framework's dialogs (the update dialogs show its name and icon).
+/// Who MOGA Efectos is to the framework's dialogs (the update dialogs show its name and icon).
 pub(crate) fn host() -> Arc<Host> {
     Arc::new(
-        Host::builder(AppInfo { id: "effectcraft", name: "EffectCraft", version: env!("CARGO_PKG_VERSION") })
-            .app_icon(AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png")))
+        Host::builder(AppInfo { id: "effectcraft", name: "MOGA Efectos", version: env!("CARGO_PKG_VERSION") })
+            .app_icon(AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ec.moga.efectos.png")))
             .build(),
     )
 }
 
-/// EffectCraft's own shortcut table keeps the keys the framework binds by default: Cmd+Q is `app.quit`, and F6 is
+/// MOGA Efectos's own shortcut table keeps the keys the framework binds by default: Cmd+Q is `app.quit`, and F6 is
 /// free for the user to bind there, so the framework's quit and pane moves are unbound. Overrides are keyed by command
 /// id, which the command sets give.
 fn command_overrides() -> Arc<Overrides> {
@@ -93,11 +93,11 @@ impl EffectcraftApp {
         embed::before_input(ctx, |output| self.frame_input(ctx, output));
     }
 
-    /// The root values of this frame. EffectCraft registers no commands with the runtime (its own shortcut table runs
+    /// The root values of this frame. MOGA Efectos registers no commands with the runtime (its own shortcut table runs
     /// every key, [`command_overrides`]) and lets it toggle no chrome. The one output it acts on is the clipboard
     /// chords of a window with no canvas ([`clipboard_events`]). The
     /// interface scale is Settings > Appearance > UI Scale; the runtime writes it to the context. While one of
-    /// EffectCraft's own dialogs or a command's file dialog is up, the runtime blocks the panels floated into windows
+    /// MOGA Efectos's own dialogs or a command's file dialog is up, the runtime blocks the panels floated into windows
     /// of their own.
     pub(crate) fn frame_input(&mut self, ctx: &egui::Context, output: FrameOutput) -> FrameInput {
         self.forwarded.clips.extend(clipboard_events(&output));
@@ -107,7 +107,7 @@ impl EffectcraftApp {
         FrameInput::new(root).commands(CommandInput::new().overrides(command_overrides())).host(Arc::clone(&self.framework_host)).app_modal(app_modal)
     }
 
-    /// The framework's part of `App::logic`, after EffectCraft's own: the root window's close path
+    /// The framework's part of `App::logic`, after MOGA Efectos's own: the root window's close path
     /// ([`crate::panels::unsaved::close_decision`]).
     pub fn close_path(&mut self, ctx: &egui::Context) {
         embed::logic(ctx, || crate::panels::unsaved::close_decision(self));
@@ -155,7 +155,7 @@ fn is_viewer(id: egui::Id) -> bool {
 
 /// Declares the Composition viewer's widget `viewer`, drawn in this pass, as the window's document canvas. With nothing focused it
 /// is the window's key target: the edit chords and the clipboard events stay in
-/// egui's input for EffectCraft's shortcuts. The focused viewer keeps its focus at Escape, which EffectCraft's own
+/// egui's input for MOGA Efectos's shortcuts. The focused viewer keeps its focus at Escape, which MOGA Efectos's own
 /// handlers read from egui.
 pub(crate) fn host_canvas(ctx: &egui::Context, viewer: egui::Id) {
     const KEYS: KeyUse = KeyUse::CANVAS.with_edits(EditSet::ALL);
@@ -163,7 +163,7 @@ pub(crate) fn host_canvas(ctx: &egui::Context, viewer: egui::Id) {
 }
 
 /// The widget other than the Composition viewer and the open Mini-Flowchart's focused comp that has the keyboard.
-/// Those two as the focused widget leave the keys to EffectCraft, as with nothing focused (the Mini-Flowchart takes
+/// Those two as the focused widget leave the keys to MOGA Efectos, as with nothing focused (the Mini-Flowchart takes
 /// its own keys before the shortcuts).
 pub(crate) fn focused_widget(ctx: &egui::Context) -> Option<egui::Id> {
     let pill = crate::panels::precomp::mini_focus_widget(ctx);
@@ -176,9 +176,9 @@ pub(crate) fn widget_has_keyboard(ctx: &egui::Context) -> bool {
 }
 
 /// Puts the window's Escape (the key the runtime routes to no component while nothing has framework focus) back into
-/// egui's input as a key press, first in the pass, so EffectCraft's dialogs, popups, tools and shortcuts read it from
+/// egui's input as a key press, first in the pass, so MOGA Efectos's dialogs, popups, tools and shortcuts read it from
 /// egui as they read every other key. The window's plain Enter is its Submit and also stays in egui's input, where
-/// EffectCraft reads it.
+/// MOGA Efectos reads it.
 pub(crate) fn return_window_keys(ctx: &egui::Context) {
     if take_window_intent(ctx, Intent::Cancel) {
         let held = escape_mods(ctx).unwrap_or_default();
@@ -191,7 +191,7 @@ pub(crate) fn return_window_keys(ctx: &egui::Context) {
 
 /// Takes the Enter the focused framework field left untaken for the default action of the scope around it. A Craft
 /// number field (`NumberEnter::DefaultAction`) commits its typed value on Enter and leaves the `Submit` to its dialog.
-/// EffectCraft's dialogs are egui modals that read their default action from egui ([`crate::panels::dialogs::ui_enter`]),
+/// MOGA Efectos's dialogs are egui modals that read their default action from egui ([`crate::panels::dialogs::ui_enter`]),
 /// and no framework scope around them takes it, so the dialog takes it here. Only a framework stop's: the window's own
 /// Enter stays in egui's input ([`return_window_keys`]), and a foreign egui widget with the keyboard keeps its Enter.
 pub(crate) fn take_field_submit(ctx: &egui::Context) -> bool {

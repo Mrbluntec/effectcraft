@@ -1,8 +1,8 @@
 ---
 title: FAQ
-description: Short answers about EffectCraft.
+description: Short answers about MOGA Efectos.
 order: 40
 ---
 
-- [Can EffectCraft open After Effects projects?](after-effects-projects.md)
-- [Is EffectCraft free, and where does it run?](price-and-platforms.md)
+- [Can MOGA Efectos open After Effects projects?](after-effects-projects.md)
+- [Is MOGA Efectos free, and where does it run?](price-and-platforms.md)

@@ -1,5 +1,5 @@
 //! Control styles shared by the inspectors, dialogs, command menus and timeline.
-//! EffectCraft's rows wrap and its dock can get very narrow. Allocate in the host
+//! MOGA Efectos's rows wrap and its dock can get very narrow. Allocate in the host
 //! layout, then give Craft that rectangle for painting, input and accessibility.
 mod number;
 mod palette;
@@ -353,7 +353,7 @@ impl Action {
             None if column => row = row.icon(craft_ui::primitives::IconSpec::glyph(&EmptyCheckColumn)),
             None => {}
         }
-        // EffectCraft manages the focused item of an egui menu (F10, Alt and
+        // MOGA Efectos manages the focused item of an egui menu (F10, Alt and
         // mnemonics), so activation need not come from a Craft menu level.
         let focused = ui.memory(|m| m.has_focus(id));
         if ui.is_enabled() && (focused || ui.rect_contains_pointer(rect)) {
@@ -654,7 +654,7 @@ impl Drop for PickerList {
 }
 
 /// Inspector pickers can contain commands, live previews and filter fields as
-/// well as choices. Keep the popup in the same stack as EffectCraft's menus so
+/// well as choices. Keep the popup in the same stack as MOGA Efectos's menus so
 /// that opening one dismisses the other and focus loss closes both.
 pub struct Picker {
     widget_key: egui::IdSalt,

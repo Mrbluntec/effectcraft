@@ -2,13 +2,13 @@
 
 ## Title
 
-`CLI/MCP edits to a project require a full EffectCraft restart — add a watched .ecproj / persistent bridge session (paper.design-style live editing)`
+`CLI/MCP edits to a project require a full MOGA Efectos restart — add a watched .ecproj / persistent bridge session (paper.design-style live editing)`
 
 ## Problem
 
 When an agent edits a `.ecproj` through `effectcraft-cli` or MCP while the desktop app is open, the window does not see the edits. The session must be closed and reopened before cuts, transforms, effects or imports made by the CLI become visible. For an agent working interactively this is disruptive: every edit cycle costs a restart and loses the live session state.
 
-Reference behaviour: paper.design's MCP keeps the same client process alive, so the agent's edits land in the running in-memory session and appear immediately. The equivalent should be possible in EffectCraft.
+Reference behaviour: paper.design's MCP keeps the same client process alive, so the agent's edits land in the running in-memory session and appear immediately. The equivalent should be possible in MOGA Efectos.
 
 ## Root cause (verified in this checkout, v0.25.1)
 
@@ -45,7 +45,7 @@ Explicitly out of scope:
 - No new crate dependencies; no changes to `Cargo.toml`/`Cargo.lock`.
 - No changes to plug-in loading (`crates/plugin/**`), the effect registry, footage reload, LUT reload, render/cache internals, or the web build's storage model.
 - No change to CLI save semantics or the project lock file.
-- No changes to any repo other than EffectCraft.
+- No changes to any repo other than MOGA Efectos.
 
 ## Areas touched, and what each affects
 

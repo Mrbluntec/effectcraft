@@ -63,7 +63,7 @@ pub fn probe_picture_clock_bytes_outcome(path: &str, bytes: Arc<[u8]>) -> Result
 
 /// Opening succeeded. `mpeg_picture_clock` says whether the source keeps the saved clock;
 /// one that only supports indexed playback cannot replace a picture-clock edit in place.
-/// A source [`footage_from_source`] refuses (Dolby Vision EffectCraft can't show) stays an
+/// A source [`footage_from_source`] refuses (Dolby Vision MOGA Efectos can't show) stays an
 /// error, like a refused open: it is not a proven clock mismatch.
 fn picture_outcome(path: &str, source: &crate::stream::MediaSource, timing: &crate::craft_source::MpegClock) -> Result<Footage> {
     let mut footage = footage_from_source(path, source)?;
@@ -350,9 +350,9 @@ pub(crate) fn footage_from_source(path: &str, src: &crate::stream::MediaSource) 
     })
 }
 
-/// Refuses a movie whose Dolby Vision EffectCraft can't show. A movie whose Dolby Vision base
+/// Refuses a movie whose Dolby Vision MOGA Efectos can't show. A movie whose Dolby Vision base
 /// layer doesn't show without the Dolby Vision metadata (profile 5) is refused, with the profile
-/// named: EffectCraft shows only the base layer and doesn't apply the metadata, so its colours
+/// named: MOGA Efectos shows only the base layer and doesn't apply the metadata, so its colours
 /// would be wrong. Which configuration that is, and whether its base layer shows, is the source's
 /// report of the track it decodes. A movie whose frames change configuration partway is refused
 /// too: one decoder and one colour profile, its first frame's, serve the whole clip, so the frames
@@ -367,15 +367,15 @@ pub(crate) fn check_dolby_vision(src: &crate::stream::MediaSource) -> Result<()>
         crate::stream::MediaSource::Film(s) => s.info().video.as_ref().map_or((None, false), |v| (v.dolby_vision, v.dolby_vision_switches)),
     };
     if switches {
-        return Err(MediaError::Unsupported("Dolby Vision configuration changes partway through the video, so EffectCraft can't show it".into()));
+        return Err(MediaError::Unsupported("Dolby Vision configuration changes partway through the video, so MOGA Efectos can't show it".into()));
     }
     match dolby_vision {
         Some(dv) if !dv.base_layer_compatible() => Err(MediaError::Unsupported(match dv.base_layer() {
             // A reserved or unlisted ID isn't known not to show: Dolby hasn't published its meaning.
             BaseLayer::Reserved(_) | BaseLayer::Unlisted(_) => {
-                format!("{}: Dolby hasn't published what that base layer shows as, so EffectCraft can't show it", captioned(&dv, String::from))
+                format!("{}: Dolby hasn't published what that base layer shows as, so MOGA Efectos can't show it", captioned(&dv, String::from))
             }
-            _ => format!("Dolby Vision profile {} has no HDR10, SDR, HLG or Ultra HD Blu-ray base layer, so EffectCraft can't show it", dv.profile),
+            _ => format!("Dolby Vision profile {} has no HDR10, SDR, HLG or Ultra HD Blu-ray base layer, so MOGA Efectos can't show it", dv.profile),
         })),
         _ => Ok(()),
     }

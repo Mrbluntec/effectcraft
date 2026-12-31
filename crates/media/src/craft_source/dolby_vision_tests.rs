@@ -106,7 +106,7 @@ fn mkv((hvcc, data): &(Vec<u8>, Vec<u8>), record: &DolbyVisionConfig, tag: Tag, 
     writer.finish().unwrap().into_inner().into()
 }
 
-/// EffectCraft's own reader keeps a movie with an HDR base layer whose container states the colour.
+/// MOGA Efectos's own reader keeps a movie with an HDR base layer whose container states the colour.
 /// The rest goes to FilmCraft's, as Vorbis sound sends a movie whose picture that reader shows.
 /// Whichever opens it, the import and the frames get the same colour, and only HLG is tone mapped.
 #[test]
@@ -121,7 +121,7 @@ fn a_dolby_vision_movie_gets_one_colour_for_its_import_and_its_frames() {
         ] {
             let what = format!("{name}, compatibility ID {compatibility}, {tag:?}");
             let source = crate::stream::open_bytes(name, bytes.clone()).unwrap();
-            assert_eq!(matches!(source, crate::stream::MediaSource::Craft(_)), own, "{what}: EffectCraft's own reader takes it");
+            assert_eq!(matches!(source, crate::stream::MediaSource::Craft(_)), own, "{what}: MOGA Efectos's own reader takes it");
             let footage = crate::probe::probe_bytes(name, bytes).unwrap();
             assert_eq!((footage.color_profile, footage.has_audio), (Some(profile), name == "vorbis.mkv"), "{what}");
             assert_eq!(footage.tone_map_hdr, profile == ColorSpace::Rec2100Hlg, "{what}: Tone Map HDR to SDR");
@@ -160,14 +160,14 @@ fn an_sdr_base_layer_stays_with_effectcrafts_own_reader() {
     let picture = picture(UNSTATED);
     let record = DolbyVisionConfig::new(8, 4, true, false, true, 2).unwrap();
     for (name, bytes) in [("silent.mp4", mp4(&picture, &record, Tag::None)), ("silent.mkv", mkv(&picture, &record, Tag::None, None))] {
-        let source = super::open_bytes(name, bytes).expect("EffectCraft's own reader takes it").unwrap();
+        let source = super::open_bytes(name, bytes).expect("MOGA Efectos's own reader takes it").unwrap();
         assert_eq!(source.info().video.as_ref().unwrap().color, craft_color::ColorInfo::REC709, "{name}");
     }
 }
 
 /// Only the sample descriptions a track's frames name say how its frames show. A description no
 /// frame names doesn't send the movie to FilmCraft's reader, whatever Dolby Vision it states, so a
-/// codec only EffectCraft's own reader decodes (FFV1) isn't sent where it shows nothing. A frame
+/// codec only MOGA Efectos's own reader decodes (FFV1) isn't sent where it shows nothing. A frame
 /// that names it does, and so does one that names no description: it is read from the first.
 #[test]
 fn only_the_descriptions_the_frames_name_can_mix_dolby_vision() {
