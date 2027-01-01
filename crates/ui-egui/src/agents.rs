@@ -5,7 +5,7 @@
 //! MOGA Efectos supplies its agent settings (saved by the desktop app, `agents.settings`), runs the
 //! requests that arrive through its own control methods ([`crate::control::handle`]), and keeps
 //! them inside the agent folders: the folders set on the Agents page of Settings, or
-//! `Documents/ArtCraft/Agents/MOGA Efectos` for an empty one ([`AgentScope`], made by the desktop
+//! `Documents/ArtCraft/Agents/MOGA-Efectos` for an empty one ([`AgentScope`], made by the desktop
 //! app from the same folder checks a headless agent session runs under).
 
 use std::path::PathBuf;
@@ -18,6 +18,9 @@ use craft_ui::runtime::windows::WindowHost;
 use serde_json::{Value, json};
 
 use crate::control::{AgentScope, ControlRequest};
+
+/// The default agent folder: a plain ASCII name, which `default_folder` requires.
+const AGENT_FOLDER_NAME: &str = "MOGA-Efectos";
 
 /// The UI command the Agents page runs to change the agent settings.
 pub const SETTINGS_COMMAND: &str = "agents.settings";
@@ -59,7 +62,7 @@ impl Agents {
             scope_for,
             channel: None,
             scope: None,
-            default_folder: craft_control::agents::default_folder("MOGA Efectos"),
+            default_folder: craft_control::agents::default_folder(AGENT_FOLDER_NAME),
         }
     }
 

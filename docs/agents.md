@@ -47,7 +47,7 @@ switch names MOGA Efectos (behind the suite's `AI-MCP` flag):
   `--empty`).
 - **Agent folders.** Agent requests open files only from the agent folders and save only into
   them, in the window too: the Automation Read and Write Folders on the Agents page, or
-  `Documents/ArtCraft/Agents/MOGA Efectos` (created when first used) when they are empty. The checks
+  `Documents/ArtCraft/Agents/MOGA-Efectos` (created when first used) when they are empty. The checks
   are the same as for `--automation-read-root` / `--automation-write-root` (see
   [MCP conventions](mcp.md#confining-file-access)). They cover each command an agent runs, and the
   commands its queued keys and clicks run until they have been applied. A screenshot or frame

@@ -25,8 +25,10 @@ use crate::{Backend, BridgeClient, Error, Result};
 
 /// The id the ArtCraft Launcher's app list names MOGA Efectos by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "effectcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA Efectos`).
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA-Efectos`).
 pub const APP_NAME: &str = "MOGA Efectos";
+/// The default agent folder: a plain ASCII name, which `default_folder` requires.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Efectos";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "effectcraft";
 /// The agent settings in the settings folder: `{"controlPort", "readRoot", "writeRoot",
@@ -143,7 +145,7 @@ impl LiveConfig {
             launch: None,
             launch_timeout: shared::LAUNCH_TIMEOUT,
             allowed: allowed_now,
-            default_folder: shared::default_folder(APP_NAME),
+            default_folder: shared::default_folder(AGENT_FOLDER_NAME),
             headless,
         }
     }
@@ -209,4 +211,14 @@ pub fn live(cfg: LiveConfig) -> Result<Backend> {
 /// The error a live call reports when no window and no session can serve it.
 pub(crate) fn route_error(e: String) -> Error {
     Error::App(e)
+}
+
+#[cfg(test)]
+mod agent_folder_tests {
+    /// The default folder takes plain ASCII names only, and the app's name has a space.
+    #[test]
+    fn the_default_agent_folder_takes_the_folder_name() {
+        let folder = super::shared::default_folder(super::AGENT_FOLDER_NAME);
+        assert!(folder.is_some_and(|folder| folder.ends_with("ArtCraft/Agents/MOGA-Efectos")));
+    }
 }
