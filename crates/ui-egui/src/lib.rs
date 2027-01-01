@@ -13,6 +13,10 @@ pub(crate) mod a11y;
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
+    name: "MOGA Efectos",
+    repo: "Mrbluntec/effectcraft",
+    developer: "MOGA",
+    bundle_id_override: Some("ec.moga.efectos"),
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ec.moga.efectos.png")),
     accent: Some([0xe0, 0x36, 0x8f]),
     ..craft_update::suite::EFFECTCRAFT
