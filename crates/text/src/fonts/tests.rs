@@ -259,8 +259,8 @@ fn variable_named_instances_resolve_and_list() {
     let ps = resolve("EffectCraftInstanceTest-Black", "Regular");
     assert!(!ps.missing && ps.face == black.face, "{ps:?}");
     assert_eq!(wght(&ps), vec![("wght".to_string(), 900.0)]);
-    assert_eq!(wght(&resolve("EffectCraftInstanceTest-ExtraBold", "")), vec![("wght".to_string(), 800.0)]);
-    assert_eq!(wght(&resolve("effectcraft instance test extra bold", "")), vec![("wght".to_string(), 800.0)]);
+    assert_eq!(wght(&resolve("MOGAEfectosInstanceTest-ExtraBold", "")), vec![("wght".to_string(), 800.0)]);
+    assert_eq!(wght(&resolve("moga efectos instance test extra bold", "")), vec![("wght".to_string(), 800.0)]);
     // A named instance keeps its own index, so layout applies its axis values.
     let bold_italic = resolve(FAMILY, "Bold Italic");
     assert!(!bold_italic.missing && !bold_italic.synth_bold && !bold_italic.synth_italic);
