@@ -168,7 +168,16 @@ conversion; it also names the parameter type the file must declare and, for slid
 maximum it was verified with (`pard@128` for fixed sliders, `pard@108` for float sliders). A parameter whose type or maximum differs is reported,
 not guessed. `supported_effects()` lists the table. The effect is built with MOGA Efectos's own
 defaults (`effectcraft_effects::instantiate` on the layer's source size), then every mapped
-parameter gets the file's value:
+parameter gets the file's value.
+
+A popup's selection is matched to MOGA Efectos's options **by item name**, ignoring case and
+separators, because `pdnm` carries the file's own labels (`popup_key`, and `popup_alias` for the
+few non-English names that had to be recognised one by one). After Effects translates a popup's
+items but keeps their order, so when not one of the file's items matches and both lists hold the
+same number of items (the separator items aside), the file's item at a position is MOGA Efectos's
+item at that position: a project saved by an After Effects in Spanish, German or Japanese imports
+its popups instead of taking every default. A count that disagrees keeps the names, and the items
+that match nothing are reported as before.
 
 | After Effects (match name, index) | MOGA Efectos | Conversion | Evidence |
 |---|---|---|---|

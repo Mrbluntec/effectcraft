@@ -486,28 +486,52 @@ pub(crate) fn resolve_layer_refs(
 }
 
 /// The MOGA Efectos item of each file item (by name, ignoring case and separators, and a known
-/// non-English name for it, [`popup_alias`]); `None` when the parameter here is not a popup.
+/// non-English name for it, [`popup_alias`]; by position when the file was written in a language
+/// no name here matches); `None` when the parameter here is not a popup.
 fn popup_mapping(file_items: &[String], ui: &ParamUi) -> Option<Vec<Option<u32>>> {
     let ParamUi::Popup { options } = ui else { return None };
     // The file's item count is not bounded (its `pdnm`), MOGA Efectos's options are: the options'
     // keys are built once, and each file item's once, so the cost is linear in the file's items.
     let options: Vec<String> = options.iter().map(|o| popup_key(o)).collect();
-    Some(
-        file_items
-            .iter()
-            .map(|item| {
-                if item.trim() == "(-" {
-                    return None;
-                }
-                let key = popup_key(item);
-                options
-                    .iter()
-                    .position(|o| *o == key)
-                    .or_else(|| popup_alias(&key).and_then(|a| options.iter().position(|o| o == a)))
-                    .and_then(|i| u32::try_from(i).ok())
-            })
-            .collect(),
-    )
+    let by_name: Vec<Option<u32>> = file_items
+        .iter()
+        .map(|item| {
+            if item.trim() == "(-" {
+                return None;
+            }
+            let key = popup_key(item);
+            options
+                .iter()
+                .position(|o| *o == key)
+                .or_else(|| popup_alias(&key).and_then(|a| options.iter().position(|o| o == a)))
+                .and_then(|i| u32::try_from(i).ok())
+        })
+        .collect();
+    if by_name.iter().any(Option::is_some) {
+        return Some(by_name);
+    }
+    // Not one file item has a counterpart by name: that After Effects writes the file in another
+    // language than the one our option names use — Spanish ("Pendiente lineal" for "Linear Ramp"),
+    // German, Japanese. After Effects keeps an effect's items in the same order in every language
+    // (only the labels are translated), so when both lists hold the same number of real items, the
+    // separators aside, the file item at a position is our item at that position.
+    if file_items.iter().filter(|i| i.trim() != "(-").count() == options.len() {
+        let mut next = 0u32;
+        return Some(
+            file_items
+                .iter()
+                .map(|item| {
+                    if item.trim() == "(-" {
+                        return None;
+                    }
+                    let at = Some(next);
+                    next += 1;
+                    at
+                })
+                .collect(),
+        );
+    }
+    Some(by_name)
 }
 
 /// Keys of a popup were imported as file indices (0-based); maps them to MOGA Efectos's items.
@@ -909,6 +933,19 @@ mod tests {
         assert_eq!(popup_mapping(&file, &ParamUi::Checkbox), None);
     }
 
+    #[test]
+    fn a_popup_written_in_another_language_maps_by_position() {
+        // After Effects in Spanish translates an effect's items and keeps their order: "Pendiente
+        // lineal" and "Pendiente radial" are a Ramp's "Linear Ramp" and "Radial Ramp". No name
+        // matches, the separators aside both lists hold two items, so the position is the item.
+        let file: Vec<String> = ["Pendiente lineal", "(-", "Pendiente radial"].iter().map(|s| s.to_string()).collect();
+        let map = popup_mapping(&file, &ui(&["Linear", "Radial"])).expect("a popup");
+        assert_eq!(map, [Some(0), None, Some(1)]);
+        // A count that disagrees keeps the names: a position would be a guess.
+        let three: Vec<String> = ["Uno", "Dos", "Tres"].iter().map(|s| s.to_string()).collect();
+        let map = popup_mapping(&three, &ui(&["Linear", "Radial"])).expect("a popup");
+        assert_eq!(map, [None, None, None]);
+    }
     #[test]
     fn a_popup_with_a_huge_item_list_maps_in_linear_time() {
         // A `pdnm` of 200 000 items (a hostile file: the count is not bounded there) against an
