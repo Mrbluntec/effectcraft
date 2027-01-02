@@ -6,7 +6,7 @@ use crate::i18n::{tr, tr_args};
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::json;
 
-use crate::icons::{self, Icon};
+use crate::icons::Icon;
 use crate::state::Tool;
 use crate::theme::Tokens;
 use crate::widgets;
@@ -19,7 +19,7 @@ use effectcraft_engine::viewer as vw;
 
 /// Draws the Tools bar into `rect`: brand (About), Home, the tool slots with their fly-out
 /// menus and press-and-hold picks, options for the active tool (shape paint, puppet, roto),
-/// Snapping, then Discord, GitHub, website, appearance and workspace controls. Clicks apply
+/// Snapping, then the source link, appearance and workspace controls. Clicks apply
 /// tool, dialog, theme and workspace changes to `app` or run their commands.
 pub fn show(app: &mut EffectcraftApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
@@ -318,23 +318,15 @@ fn snapping_toggle(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painte
     options.right()
 }
 
-/// Keep Discord next to Snapping when the full group would overlap. The other
-/// buttons continue to the right in the same scrollable row.
+/// The right end of the bar: the source link, appearance and the workspace menu, and, when the row
+/// is wide enough, the workspace tabs. The other buttons continue to the right in the same
+/// scrollable row.
 fn right_side(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, right: f32, left: f32, cy: f32) -> f32 {
     let t = app.tokens;
-    let label = p.layout_no_wrap(tr("Discord").to_string(), Tokens::semibold(12.0), Color32::WHITE);
-    let pill_width = 42.0 + label.size().x;
-    // GitHub, website, appearance, separator and workspace menu.
+    // Source link, appearance, separator and workspace menu.
     let controls = 3.0 * 30.0 + 20.0 + 20.0;
-    let compact = right - left < controls + 6.0 + pill_width;
-    let (discord, end) = if compact {
-        let icon = Rect::from_min_size(pos2(left, cy - 13.0), vec2(30.0, 26.0));
-        (icon, icon.right() + 6.0 + controls)
-    } else {
-        (Rect::from_min_size(pos2(right - pill_width, cy - 13.0), vec2(pill_width, 26.0)), right)
-    };
-    discord_button(app, ui, p, discord, (!compact).then_some(label));
-    let rx = community_links(app, ui, if compact { end } else { discord.left() - 6.0 }, cy);
+    let compact = right - left < controls + 6.0;
+    let rx = community_links(app, ui, right, cy);
     let mut rx = appearance_button(app, ui, rx, cy);
     rx -= 10.0;
     p.line_segment([pos2(rx, cy - 10.0), pos2(rx, cy + 10.0)], Stroke::new(1.0, t.separator));
@@ -343,40 +335,18 @@ fn right_side(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, ri
     if !compact {
         workspace_tabs(app, ui, p, rx, left, cy);
     }
-    end
+    right
 }
 
-fn discord_button(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, discord: Rect, label: Option<std::sync::Arc<egui::Galley>>) {
-    let cy = discord.center().y;
-    let dresp = ui.interact(discord, egui::Id::unique("hdr-discord"), Sense::click());
-    let dc = Color32::from_rgb(0x58, 0x65, 0xf2);
-    p.rect_filled(discord, 13.0, if dresp.hovered() { dc.gamma_multiply(1.2) } else { dc });
-    let center = if label.is_some() { pos2(discord.min.x + 17.0, cy) } else { discord.center() };
-    icons::paint(p, Rect::from_center_size(center, vec2(14.0, 14.0)), Icon::Chat, Color32::WHITE);
-    if let Some(label) = label {
-        p.galley(pos2(discord.min.x + 30.0, cy - label.size().y / 2.0), label, Color32::WHITE);
-    }
-    crate::a11y::button(&dresp, tr("Discord"), ui.is_enabled());
-    widgets::focus_outline(ui, &dresp, &app.tokens);
-    app.auto.add_response("header.discord", &dresp, "Join the ArtCraft Discord");
-    if dresp.on_hover_text(tr("Join the ArtCraft community on Discord")).clicked() {
-        let _ = app.session.execute("help.discord", json!({}));
-    }
-}
-
-fn community_links(app: &mut EffectcraftApp, ui: &mut egui::Ui, mut rx: f32, cy: f32) -> f32 {
+fn community_links(app: &mut EffectcraftApp, ui: &mut egui::Ui, rx: f32, cy: f32) -> f32 {
     let t = app.tokens;
-    for (id, icon, tip, cmd) in
-        [("hdr-github", Icon::Code, "MOGA Efectos on GitHub", "help.github"), ("hdr-web", Icon::Globe, "MOGA Efectos on getartcraft.com", "help.appPage")]
-    {
-        let r = Rect::from_min_max(pos2(rx - 26.0, cy - 13.0), pos2(rx, cy + 13.0));
-        if widgets::icon_button(ui, r, icon, false, &t, egui::Id::unique(id)).on_hover_text(tip).clicked() {
-            let _ = app.session.execute(cmd, json!({}));
-        }
-        app.auto.add(&format!("header.{}", &id[4..]), r, tip);
-        rx = r.min.x - 4.0;
+    let (id, icon, tip, cmd) = ("hdr-github", Icon::Code, "MOGA Efectos on GitHub", "help.github");
+    let r = Rect::from_min_max(pos2(rx - 26.0, cy - 13.0), pos2(rx, cy + 13.0));
+    if widgets::icon_button(ui, r, icon, false, &t, egui::Id::unique(id)).on_hover_text(tip).clicked() {
+        let _ = app.session.execute(cmd, json!({}));
     }
-    rx
+    app.auto.add(&format!("header.{}", &id[4..]), r, tip);
+    r.min.x - 4.0
 }
 
 /// Appearance: Sync with System, Light, Dark (a monitor, sun or moon), one click to the next;
@@ -959,20 +929,19 @@ fn run_workspace_command(app: &mut EffectcraftApp, ui: &egui::Ui, id: &str) {
     }
 }
 
-/// The ArtCraft mark as supplied in `docs/brand` (the README's and getartcraft.com's logo; used
-/// unmodified, see `docs/brand/LICENSE-brand.txt`).
-static ARTCRAFT_MARK: &[u8] = include_bytes!("../../../docs/brand/artcraft-mark.png");
+/// The MOGA Efectos app icon, the same artwork the window and taskbar use.
+static MOGA_MARK: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ec.moga.efectos.png");
 
-/// The ArtCraft mark in `r` (decoded once into a mipmapped texture, so it stays crisp from the
+/// The MOGA Efectos mark in `r` (decoded once into a mipmapped texture, so it stays crisp from the
 /// 24 px Tools bar to the About dialog). Nothing is drawn if it can't be decoded.
 pub fn paint_logo(p: &egui::Painter, r: Rect) {
     let ctx = p.ctx();
-    let id = egui::Id::unique("artcraft-mark");
+    let id = egui::Id::unique("moga-mark");
     let tex = ctx.data(|d| d.get_temp::<Option<egui::TextureHandle>>(id)).unwrap_or_else(|| {
-        let tex = image::load_from_memory_with_format(ARTCRAFT_MARK, image::ImageFormat::Png).ok().map(|img| {
+        let tex = image::load_from_memory_with_format(MOGA_MARK, image::ImageFormat::Png).ok().map(|img| {
             let img = img.to_rgba8();
             let ci = egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw());
-            ctx.load_texture("artcraft-mark", ci, egui::TextureOptions::LINEAR.with_mipmap_mode(Some(egui::TextureFilter::Linear)))
+            ctx.load_texture("moga-mark", ci, egui::TextureOptions::LINEAR.with_mipmap_mode(Some(egui::TextureFilter::Linear)))
         });
         ctx.data_mut(|d| d.insert_temp(id, tex.clone()));
         tex
@@ -998,7 +967,7 @@ mod tests {
     }
 
     #[test]
-    fn narrow_toolbar_keeps_snapping_and_discord_separate() {
+    fn narrow_toolbar_keeps_snapping_and_the_source_link_separate() {
         let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
         app.integrated_titlebar = false;
         let ctx = egui::Context::default();
@@ -1016,10 +985,9 @@ mod tests {
             Rect::from_min_size(pos2(x, y), vec2(w, h))
         };
         let options = bounds("header.snappingOptions");
-        let discord = bounds("header.discord");
-        assert!(bar.contains_rect(discord) && bar.contains_rect(options));
-        assert!(options.right() < discord.left());
-        assert!(app.auto.find("header.github").is_none());
+        let github = bounds("header.github");
+        assert!(bar.contains_rect(github) && bar.contains_rect(options));
+        assert!(options.right() < github.left());
         let wheel = egui::Event::MouseWheel {
             unit: egui::MouseWheelUnit::Point,
             delta: vec2(-500.0, 0.0),
@@ -1032,7 +1000,7 @@ mod tests {
         for _ in 0..20 {
             draw(&mut app, vec![]);
         }
-        for id in ["header.workspaces", "header.appearance", "header.web", "header.github"] {
+        for id in ["header.workspaces", "header.appearance", "header.github"] {
             let [x, y, w, h] = app.auto.find(id).unwrap_or_else(|| panic!("missing {id} after scrolling")).rect;
             assert!(bar.contains_rect(Rect::from_min_size(pos2(x, y), vec2(w, h))), "{id}");
         }
